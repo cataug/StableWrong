@@ -1,0 +1,16 @@
+subset,method,cells,n_total,mean_tokens,mean_calls,mean_tokens_cells,mean_calls_cells
+all_valid,cross_disagree,18,4282,1032.7213572521046,3.0,18,18
+all_valid,exact_disagree,18,4282,2068.2585982882197,6.0,18,18
+all_valid,fusion_full,18,4282,2756.564475304957,8.0,18,18
+all_valid,fusion_lite,18,4282,1032.7213572521046,3.0,18,18
+all_valid,target_nll,18,4282,344.4154802353672,1.0,18,18
+stable_exact_08,cross_disagree,18,3241,1029.8342753928687,3.0,18,18
+stable_exact_08,exact_disagree,18,3241,2057.563191844081,6.0,18,18
+stable_exact_08,fusion_full,18,3241,2744.6227334394443,8.0,18,18
+stable_exact_08,fusion_lite,18,3241,1029.8342753928687,3.0,18,18
+stable_exact_08,target_nll,18,3241,342.77473379750467,1.0,18,18
+stable_exact_10,cross_disagree,18,2832,1027.0587780963515,3.0,18,18
+stable_exact_10,exact_disagree,18,2832,2051.1519162627756,6.0,18,18
+stable_exact_10,fusion_full,18,2832,2736.408183236457,8.0,18,18
+stable_exact_10,fusion_lite,18,2832,1027.0587780963515,3.0,18,18
+stable_exact_10,target_nll,18,2832,341.80251112267007,1.0,18,18

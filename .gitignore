@@ -1,0 +1,117 @@
+
+# STABLEWRONG PUBLICATION EXPORT
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.cache_huggingface/
+
+# Datasets and source data
+[Dd][Aa][Tt][Aa]/
+[Dd][Aa][Tt][Aa][Ss][Ee][Tt][Ss]/
+raw/
+raw_data/
+processed_data/
+dataset_cache/
+hf_cache/
+huggingface/
+downloads/
+corpora/
+
+# Model weights
+models/
+checkpoints/
+weights/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+
+# Databases
+*.sqlite
+*.sqlite3
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+
+# Raw generations and serialized data
+*.jsonl
+*.jsonl.gz
+*.parquet
+*.arrow
+*.feather
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.joblib
+
+# Private and item-level results
+*PRIVATE*
+*private*
+*predictions*.csv
+*question_scores*.csv
+*evidence_questions*.csv
+*shared_error_items*.csv
+*manual_audit*.csv
+*audit_items*.csv
+*audit_sample*.csv
+*generations*.csv
+*responses*.csv
+*targets*.csv
+
+# Raw runs, retain reports
+/runs/*
+!/runs/*/
+/runs/*/*
+!/runs/*/report/
+!/runs/*/report/**
+
+# Backups and archives
+BACKUPS/
+backups/
+backup/
+*.bak
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+credentials.json
+secrets.json
+secrets/
+.ssh/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+*.lock
+.DS_Store
+

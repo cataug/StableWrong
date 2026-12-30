@@ -1,0 +1,74 @@
+Waiting for >=38000 MiB free for 60 consecutive seconds
+Tue Dec 29 03:43:53 AM MSK 2026 | free=40313 MiB | idle=0/60
+Tue Dec 29 03:43:58 AM MSK 2026 | free=40313 MiB | idle=5/60
+Tue Dec 29 03:44:03 AM MSK 2026 | free=40313 MiB | idle=10/60
+Tue Dec 29 03:44:08 AM MSK 2026 | free=40313 MiB | idle=15/60
+Tue Dec 29 03:44:13 AM MSK 2026 | free=40313 MiB | idle=20/60
+Tue Dec 29 03:44:18 AM MSK 2026 | free=40313 MiB | idle=25/60
+Tue Dec 29 03:44:23 AM MSK 2026 | free=40313 MiB | idle=30/60
+Tue Dec 29 03:44:28 AM MSK 2026 | free=40313 MiB | idle=35/60
+Tue Dec 29 03:44:33 AM MSK 2026 | free=40313 MiB | idle=40/60
+Tue Dec 29 03:44:38 AM MSK 2026 | free=40313 MiB | idle=45/60
+Tue Dec 29 03:44:43 AM MSK 2026 | free=40313 MiB | idle=50/60
+Tue Dec 29 03:44:48 AM MSK 2026 | free=40313 MiB | idle=55/60
+Tue Dec 29 03:44:53 AM MSK 2026 | free=40313 MiB | idle=60/60
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:02,  6.38it/s]Loading weights:   1%|          | 2/399 [00:00<01:10,  5.60it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 49.65it/s]Loading weights:  10%|▉         | 38/399 [00:00<00:03, 97.96it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:02, 131.01it/s]Loading weights:  21%|██        | 82/399 [00:00<00:02, 153.84it/s]Loading weights:  26%|██▌       | 104/399 [00:00<00:01, 168.76it/s]Loading weights:  31%|███▏      | 125/399 [00:00<00:01, 177.34it/s]Loading weights:  36%|███▌      | 144/399 [00:01<00:01, 177.03it/s]Loading weights:  41%|████      | 163/399 [00:01<00:01, 172.08it/s]Loading weights:  45%|████▌     | 181/399 [00:01<00:01, 172.23it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 181.74it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 179.39it/s]Loading weights:  62%|██████▏   | 247/399 [00:01<00:00, 189.83it/s]Loading weights:  67%|██████▋   | 269/399 [00:01<00:00, 193.72it/s]Loading weights:  73%|███████▎  | 291/399 [00:01<00:00, 198.22it/s]Loading weights:  78%|███████▊  | 313/399 [00:01<00:00, 197.26it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 197.03it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 199.80it/s]Loading weights:  94%|█████████▍| 377/399 [00:02<00:00, 202.40it/s]Loading weights: 100%|█████████▉| 398/399 [00:02<00:00, 196.82it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 165.05it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[qwen3_8b/generate] 4/5,400 (0.07%) | B=4 next=4 | 179.5 rows/min | 8.2 tok/s | peak=16.7 GiB | free=22.1 GiB | ETA=0.50h | OOM=0
+[qwen3_8b/generate] 48/5,400 (0.89%) | B=9 next=9 | 231.9 rows/min | 11.7 tok/s | peak=19.3 GiB | free=18.8 GiB | ETA=0.38h | OOM=0
+[qwen3_8b/generate] 96/5,400 (1.78%) | B=13 next=19 | 239.2 rows/min | 11.2 tok/s | peak=21.7 GiB | free=16.8 GiB | ETA=0.37h | OOM=0
+[qwen3_8b/generate] 153/5,400 (2.83%) | B=19 next=28 | 248.7 rows/min | 11.2 tok/s | peak=23.8 GiB | free=14.5 GiB | ETA=0.35h | OOM=0
+[qwen3_8b/generate] 181/5,400 (3.35%) | B=28 next=28 | 226.9 rows/min | 10.9 tok/s | peak=28.3 GiB | free=9.7 GiB | ETA=0.38h | OOM=0
+[qwen3_8b/generate] 209/5,400 (3.87%) | B=28 next=28 | 208.7 rows/min | 10.6 tok/s | peak=30.7 GiB | free=7.3 GiB | ETA=0.41h | OOM=0
+[qwen3_8b/generate] 237/5,400 (4.39%) | B=28 next=42 | 198.1 rows/min | 10.4 tok/s | peak=32.9 GiB | free=4.9 GiB | ETA=0.43h | OOM=0
+[qwen3_8b/generate] 279/5,400 (5.17%) | B=42 next=42 | 196.5 rows/min | 10.4 tok/s | peak=35.2 GiB | free=2.5 GiB | ETA=0.43h | OOM=0
+[qwen3_8b/generate] 321/5,400 (5.94%) | B=42 next=42 | 184.9 rows/min | 11.2 tok/s | peak=35.7 GiB | free=2.0 GiB | ETA=0.46h | OOM=0
+[qwen3_8b/generate] 426/5,400 (7.89%) | B=63 next=63 | 220.7 rows/min | 14.8 tok/s | peak=23.3 GiB | free=2.0 GiB | ETA=0.38h | OOM=0
+[qwen3_8b/generate] 646/5,400 (11.96%) | B=94 next=94 | 293.4 rows/min | 20.6 tok/s | peak=25.9 GiB | free=2.0 GiB | ETA=0.27h | OOM=0
+[qwen3_8b/generate] OOM | 128 -> 64; retrying same rows
+[qwen3_8b/generate] OOM | 64 -> 32; retrying same rows
+[qwen3_8b/generate] 932/5,400 (17.26%) | B=32 next=32 | 354.8 rows/min | 20.9 tok/s | peak=26.4 GiB | free=11.8 GiB | ETA=0.21h | OOM=2
+[qwen3_8b/generate] 996/5,400 (18.44%) | B=32 next=32 | 349.2 rows/min | 20.0 tok/s | peak=30.1 GiB | free=7.8 GiB | ETA=0.21h | OOM=2
+[qwen3_8b/generate] 1,060/5,400 (19.63%) | B=32 next=32 | 343.4 rows/min | 19.4 tok/s | peak=27.7 GiB | free=7.8 GiB | ETA=0.21h | OOM=2
+[qwen3_8b/generate] 1,092/5,400 (20.22%) | B=32 next=32 | 333.2 rows/min | 18.8 tok/s | peak=31.2 GiB | free=6.7 GiB | ETA=0.22h | OOM=2
+[qwen3_8b/generate] 1,124/5,400 (20.81%) | B=32 next=32 | 326.3 rows/min | 18.9 tok/s | peak=27.6 GiB | free=6.7 GiB | ETA=0.22h | OOM=2
+[qwen3_8b/generate] 1,188/5,400 (22.00%) | B=32 next=32 | 321.1 rows/min | 18.6 tok/s | peak=30.9 GiB | free=6.7 GiB | ETA=0.22h | OOM=2
+[qwen3_8b/generate] 1,252/5,400 (23.19%) | B=32 next=48 | 316.7 rows/min | 18.2 tok/s | peak=28.7 GiB | free=6.7 GiB | ETA=0.22h | OOM=2
+[qwen3_8b/generate] OOM | 48 -> 24; retrying same rows
+[qwen3_8b/generate] 1,276/5,400 (23.63%) | B=24 next=24 | 301.4 rows/min | 17.2 tok/s | peak=27.0 GiB | free=11.2 GiB | ETA=0.23h | OOM=3
+[qwen3_8b/generate] 1,348/5,400 (24.96%) | B=24 next=24 | 301.7 rows/min | 16.9 tok/s | peak=24.3 GiB | free=11.1 GiB | ETA=0.22h | OOM=3
+[qwen3_8b/generate] 1,396/5,400 (25.85%) | B=24 next=24 | 299.4 rows/min | 16.5 tok/s | peak=26.8 GiB | free=11.1 GiB | ETA=0.22h | OOM=3
+[qwen3_8b/generate] 1,444/5,400 (26.74%) | B=24 next=24 | 298.8 rows/min | 16.4 tok/s | peak=25.4 GiB | free=11.1 GiB | ETA=0.22h | OOM=3
+[qwen3_8b/generate] 1,516/5,400 (28.07%) | B=24 next=36 | 293.4 rows/min | 16.2 tok/s | peak=26.1 GiB | free=11.1 GiB | ETA=0.22h | OOM=3
+[qwen3_8b/generate] 1,588/5,400 (29.41%) | B=36 next=36 | 295.3 rows/min | 16.0 tok/s | peak=28.8 GiB | free=9.3 GiB | ETA=0.22h | OOM=3
+[qwen3_8b/generate] OOM | 54 -> 27; retrying same rows
+[qwen3_8b/generate] 1,651/5,400 (30.57%) | B=27 next=27 | 285.8 rows/min | 15.3 tok/s | peak=27.4 GiB | free=10.7 GiB | ETA=0.22h | OOM=4
+[qwen3_8b/generate] 1,705/5,400 (31.57%) | B=27 next=27 | 281.9 rows/min | 15.6 tok/s | peak=27.9 GiB | free=10.2 GiB | ETA=0.22h | OOM=4
+[qwen3_8b/generate] 1,759/5,400 (32.57%) | B=27 next=27 | 283.0 rows/min | 15.6 tok/s | peak=25.5 GiB | free=10.2 GiB | ETA=0.21h | OOM=4
+[qwen3_8b/generate] 1,813/5,400 (33.57%) | B=27 next=27 | 283.3 rows/min | 15.4 tok/s | peak=26.6 GiB | free=10.2 GiB | ETA=0.21h | OOM=4
+[qwen3_8b/generate] 1,840/5,400 (34.07%) | B=27 next=27 | 277.2 rows/min | 15.7 tok/s | peak=30.1 GiB | free=7.6 GiB | ETA=0.21h | OOM=4
+[qwen3_8b/generate] 1,894/5,400 (35.07%) | B=27 next=27 | 277.7 rows/min | 15.5 tok/s | peak=27.6 GiB | free=7.6 GiB | ETA=0.21h | OOM=4
+[qwen3_8b/generate] 1,961/5,400 (36.31%) | B=40 next=40 | 276.6 rows/min | 15.4 tok/s | peak=34.0 GiB | free=3.7 GiB | ETA=0.21h | OOM=4
+[qwen3_8b/generate] 2,001/5,400 (37.06%) | B=40 next=40 | 275.6 rows/min | 15.4 tok/s | peak=34.1 GiB | free=3.7 GiB | ETA=0.21h | OOM=4
+[qwen3_8b/generate] 2,041/5,400 (37.80%) | B=40 next=60 | 271.5 rows/min | 15.3 tok/s | peak=32.8 GiB | free=3.7 GiB | ETA=0.21h | OOM=4
+[qwen3_8b/generate] OOM | 60 -> 30; retrying same rows
+[qwen3_8b/generate] 2,071/5,400 (38.35%) | B=30 next=30 | 263.9 rows/min | 15.0 tok/s | peak=34.2 GiB | free=3.5 GiB | ETA=0.21h | OOM=5
+[qwen3_8b/generate] 2,131/5,400 (39.46%) | B=30 next=30 | 264.0 rows/min | 14.9 tok/s | peak=29.4 GiB | free=3.5 GiB | ETA=0.21h | OOM=5
+[qwen3_8b/generate] 2,191/5,400 (40.57%) | B=30 next=30 | 265.0 rows/min | 14.9 tok/s | peak=26.3 GiB | free=3.5 GiB | ETA=0.20h | OOM=5
+[qwen3_8b/generate] 2,251/5,400 (41.69%) | B=30 next=30 | 265.7 rows/min | 14.8 tok/s | peak=29.5 GiB | free=3.5 GiB | ETA=0.20h | OOM=5
+[qwen3_8b/generate] 2,311/5,400 (42.80%) | B=30 next=30 | 265.0 rows/min | 15.0 tok/s | peak=29.3 GiB | free=3.5 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,371/5,400 (43.91%) | B=30 next=45 | 265.6 rows/min | 14.9 tok/s | peak=27.3 GiB | free=3.5 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,416/5,400 (44.74%) | B=45 next=33 | 260.8 rows/min | 14.8 tok/s | peak=37.1 GiB | free=0.1 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,581/5,400 (47.80%) | B=33 next=33 | 272.1 rows/min | 16.5 tok/s | peak=18.0 GiB | free=0.1 GiB | ETA=0.17h | OOM=5
+[qwen3_8b/generate] 2,778/5,400 (51.44%) | B=49 next=49 | 286.7 rows/min | 17.9 tok/s | peak=21.1 GiB | free=0.1 GiB | ETA=0.15h | OOM=5
+[qwen3_8b/generate] 2,973/5,400 (55.06%) | B=73 next=73 | 299.6 rows/min | 19.1 tok/s | peak=24.6 GiB | free=0.1 GiB | ETA=0.14h | OOM=5
+[qwen3_8b/generate] 3,155/5,400 (58.43%) | B=109 next=109 | 312.3 rows/min | 20.2 tok/s | peak=23.1 GiB | free=0.1 GiB | ETA=0.12h | OOM=5
+[qwen3_8b/generate] 3,373/5,400 (62.46%) | B=109 next=128 | 326.5 rows/min | 21.5 tok/s | peak=23.9 GiB | free=0.1 GiB | ETA=0.10h | OOM=5
+[qwen3_8b/generate] 3,629/5,400 (67.20%) | B=128 next=128 | 341.0 rows/min | 22.8 tok/s | peak=30.5 GiB | free=0.1 GiB | ETA=0.09h | OOM=5
+[qwen3_8b/generate] 3,757/5,400 (69.57%) | B=128 next=128 | 345.6 rows/min | 23.4 tok/s | peak=29.7 GiB | free=0.1 GiB | ETA=0.08h | OOM=5
+[qwen3_8b/generate] 4,013/5,400 (74.31%) | B=128 next=128 | 361.4 rows/min | 24.5 tok/s | peak=24.6 GiB | free=0.1 GiB | ETA=0.06h | OOM=5
+[qwen3_8b/generate] 4,525/5,400 (83.80%) | B=128 next=128 | 399.2 rows/min | 26.3 tok/s | peak=21.8 GiB | free=0.1 GiB | ETA=0.04h | OOM=5
+[qwen3_8b/generate] 5,037/5,400 (93.28%) | B=128 next=128 | 436.6 rows/min | 27.1 tok/s | peak=20.5 GiB | free=0.1 GiB | ETA=0.01h | OOM=5
+[qwen3_8b/generate] 5,400/5,400 (100.00%) | B=107 next=128 | 461.7 rows/min | 27.4 tok/s | peak=20.4 GiB | free=0.1 GiB | ETA=0.00h | OOM=5
+[qwen3_8b] generation finished

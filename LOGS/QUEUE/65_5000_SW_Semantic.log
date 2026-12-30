@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 25533.77it/s]
+[transformers] [1mDebertaForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-base-mnli
+Key    | Status     |  | 
+-------+------------+--+-
+config | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+nli: 0/36 items
+Finished nli
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1994.90it/s]
+embedding: 0/36 items
+Finished embedding

@@ -1,0 +1,6 @@
+{
+  "mock": false,
+  "source_generations": 223200,
+  "confirm_generations": 16200,
+  "frozen_policy_sha256": "1018fc84e818e459d60bb1bdadecf062353c06992b6af06ae437b30807fa649b"
+}

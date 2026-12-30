@@ -1,0 +1,20 @@
+{
+  "cohort": "cohort",
+  "audit_id": "audit_id",
+  "question_id": "question_id",
+  "model": "model",
+  "dataset": "dataset",
+  "condition": "condition",
+  "stability": "stability",
+  "weight": "weight",
+  "phi4": "phi4",
+  "olmo": "olmo",
+  "em_wrong": "wrong",
+  "fusion_lite": "fusion_lite",
+  "fusion_full": "fusion_full",
+  "cross_disagree": "cross_disagree",
+  "target_nll": "target_nll",
+  "target_token_entropy": "target_token_entropy",
+  "exact_disagree": "exact_disagree",
+  "discrete_entropy": "discrete_entropy"
+}

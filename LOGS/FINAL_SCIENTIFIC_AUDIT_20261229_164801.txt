@@ -1,0 +1,920 @@
+========== STABLEWRONG FINAL AUDIT ==========
+Tue Dec 29 04:48:01 PM MSK 2026
+========== COMPLETION ==========
+runs/full: 223,200/223,200 (100.00%)
+  gemma3_12b      sample    72,000/  72,000
+  gemma3_12b      target     2,400/   2,400
+  mistral_7b      sample    72,000/  72,000
+  mistral_7b      target     2,400/   2,400
+  qwen3_8b        sample    72,000/  72,000
+  qwen3_8b        target     2,400/   2,400
+runs/confirmatory_v3: 16,200/16,200 (100.00%)
+  gemma3_12b      sample     4,500/   4,500
+  gemma3_12b      target       900/     900
+  mistral_7b      sample     4,500/   4,500
+  mistral_7b      target       900/     900
+  qwen3_8b        sample     4,500/   4,500
+  qwen3_8b        target       900/     900
+CPU_READY.json: READY
+CONFIRM_READY.json: READY
+AUDIT_READY.json: READY
+  audit olmo confirm: 253
+  audit olmo original: 511
+  audit phi4 confirm: 253
+  audit phi4 original: 511
+71_38000_SWV3_Confirm_Mistral              done
+72_38000_SWV3_Confirm_Qwen                 done
+73_38000_SWV3_Confirm_Gemma                done
+75_0_SWV3_Confirm_CPU                      done
+76_38000_SWV3_Audit_phi4                   done
+77_38000_SWV3_Audit_olmo                   done
+93_0_SWV3_Final_Audit_CPU                  done
+========== QUEUE STATES ==========
+/home/tahiti/acl_queue/state/71_38000_SWV3_Confirm_Mistral.done
+/home/tahiti/acl_queue/state/72_38000_SWV3_Confirm_Qwen.done
+/home/tahiti/acl_queue/state/73_38000_SWV3_Confirm_Gemma.done
+/home/tahiti/acl_queue/state/75_0_SWV3_Confirm_CPU.done
+/home/tahiti/acl_queue/state/76_38000_SWV3_Audit_phi4.done
+/home/tahiti/acl_queue/state/77_38000_SWV3_Audit_olmo.done
+/home/tahiti/acl_queue/state/93_0_SWV3_Final_Audit_CPU.done
+========== FINAL REPORT ==========
+# StableWrong V3 — frozen confirmation
+
+Original V2 selection is exploratory. Confirmation uses new within-benchmark question groups, not a new domain or a human-validated corpus.
+Lite uses target NLL, target token entropy and cross-model exact disagreement. Reference stability uses five extra stochastic direct responses; these are evaluation-only, not Lite inputs.
+Primary endpoint: matched-cell macro AUROC Lite minus cross disagreement among valid stable targets. Error labels in detection tables are EM proxies.
+Cost is per-target prompt+output tokens/calls, not FLOPs; sharing the three models' answers across targets may change amortized deployment costs.
+
+## original
+
+~~~
+         subset               method  n_total    auroc  auroc_cells       ap     aurc
+      all_valid       cross_disagree     4282 0.802889           18 0.748984 0.361929
+      all_valid     discrete_entropy     4282 0.681537           18 0.661987 0.458668
+      all_valid       exact_disagree     4282 0.680994           18 0.661849 0.458566
+      all_valid          fusion_full     4282 0.841764           18 0.816042 0.344931
+      all_valid          fusion_lite     4282 0.847482           18 0.816663 0.342476
+      all_valid           target_nll     4282 0.768386           18 0.734607 0.380813
+      all_valid target_token_entropy     4282 0.769468           18 0.739076 0.381425
+stable_exact_08       cross_disagree     3241 0.777746           18 0.683522 0.294081
+stable_exact_08     discrete_entropy     3241 0.584507           18 0.516576 0.420308
+stable_exact_08       exact_disagree     3241 0.584507           18 0.516576 0.420308
+stable_exact_08          fusion_full     3241 0.822271           18 0.768594 0.275555
+stable_exact_08          fusion_lite     3241 0.825504           18 0.771429 0.272577
+stable_exact_08           target_nll     3241 0.735994           18 0.643935 0.311533
+stable_exact_08 target_token_entropy     3241 0.734664           18 0.652849 0.312796
+stable_exact_10       cross_disagree     2832 0.763805           18 0.636779 0.262349
+stable_exact_10     discrete_entropy     2832 0.500000           18 0.413806 0.413806
+stable_exact_10       exact_disagree     2832 0.500000           18 0.413806 0.413806
+stable_exact_10          fusion_full     2832 0.802843           18 0.730055 0.247696
+stable_exact_10          fusion_lite     2832 0.808092           18 0.737301 0.244047
+stable_exact_10           target_nll     2832 0.713161           18 0.594524 0.283426
+stable_exact_10 target_token_entropy     2832 0.713830           18 0.602505 0.283885
+~~~
+
+~~~
+     reference    delta        lo       hi  cells  bootstrap_n
+cross_disagree 0.047758  0.036200 0.060464     18         1000
+   fusion_full 0.003233 -0.002678 0.009905     18         1000
+    target_nll 0.089510  0.067391 0.112061     18         1000
+exact_disagree 0.240997  0.216411 0.264945     18         1000
+~~~
+
+## confirm
+
+~~~
+         subset               method  n_total    auroc  auroc_cells       ap     aurc
+      all_valid       cross_disagree     2381 0.813689           18 0.770939 0.370894
+      all_valid     discrete_entropy     2381 0.693938           18 0.684538 0.458185
+      all_valid       exact_disagree     2381 0.696397           18 0.690820 0.456950
+      all_valid          fusion_full     2381 0.849112           18 0.844235 0.355089
+      all_valid          fusion_lite     2381 0.844733           18 0.830923 0.353530
+      all_valid           target_nll     2381 0.762289           18 0.740797 0.388145
+      all_valid target_token_entropy     2381 0.767948           18 0.747952 0.385448
+stable_exact_08       cross_disagree     1806 0.778897           18 0.702297 0.317740
+stable_exact_08     discrete_entropy     1806 0.591095           18 0.537194 0.426594
+stable_exact_08       exact_disagree     1806 0.591095           18 0.537194 0.426594
+stable_exact_08          fusion_full     1806 0.818412           18 0.796968 0.294444
+stable_exact_08          fusion_lite     1806 0.812054           18 0.786826 0.296598
+stable_exact_08           target_nll     1806 0.717885           18 0.649479 0.333258
+stable_exact_08 target_token_entropy     1806 0.728376           18 0.663390 0.328333
+stable_exact_10       cross_disagree     1570 0.765219           18 0.655956 0.290714
+stable_exact_10     discrete_entropy     1570 0.500000           18 0.419882 0.419882
+stable_exact_10       exact_disagree     1570 0.500000           18 0.419882 0.419882
+stable_exact_10          fusion_full     1570 0.793854           18 0.745887 0.270188
+stable_exact_10          fusion_lite     1570 0.791746           18 0.748842 0.272460
+stable_exact_10           target_nll     1570 0.698315           18 0.604182 0.302636
+stable_exact_10 target_token_entropy     1570 0.708890           18 0.619915 0.297416
+~~~
+
+~~~
+     reference     delta        lo       hi  cells  bootstrap_n
+cross_disagree  0.033158  0.018827 0.048271     18         1000
+   fusion_full -0.006358 -0.015506 0.002759     18          999
+    target_nll  0.094169  0.063591 0.124780     18          999
+exact_disagree  0.220959  0.185926 0.255871     18         1000
+~~~
+
+Primary endpoint: SUPPORTED. Secondary comparisons are descriptive; no equivalence claim.
+
+## Independent-family automatic judging
+Not human gold; reference-conditioned and potentially correlated errors. Unresolved bounds are not confidence intervals.
+~~~
+  cohort group    method  sample_n  resolved_n  population_weight  weighted_resolution  wrong_rate_lower  wrong_rate_upper  stable_wrong_rate_lower  stable_wrong_rate_upper  wrong_given_stable_lower  wrong_given_stable_upper  resolved_only_wrong_given_stable  weighted_em_disagreement_resolved
+original   all consensus       511         133             4282.0             0.297291          0.001197          0.703906                      0.0                 0.479887                       0.0                  0.634025                               0.0                           0.036037
+ confirm   all consensus       253          64             2381.0             0.290214          0.003885          0.713671                      0.0                 0.488975                       0.0                  0.644657                               0.0                           0.051375
+~~~
+========== COMPLETION MARKERS ==========
+
+----- STATS/V3/AUDIT_READY.json -----
+{
+  "mock": false,
+  "judge_families": [
+    "phi4",
+    "olmo"
+  ],
+  "labels": 1528,
+  "interpretation": "Automatic reference-based adjudication only; not human validation; bounds reflect unresolved judgments, not statistical CI."
+}
+
+
+----- STATS/V3/CONFIRM_READY.json -----
+{
+  "mock": false,
+  "generations": 16200,
+  "targets": 2700,
+  "valid_primary_targets": 2381,
+  "common_scored_targets": 2381,
+  "policy_sha256": "1018fc84e818e459d60bb1bdadecf062353c06992b6af06ae437b30807fa649b"
+}
+
+
+----- STATS/V3/CPU_READY.json -----
+{
+  "mock": false,
+  "source_generations": 223200,
+  "confirm_generations": 16200,
+  "frozen_policy_sha256": "1018fc84e818e459d60bb1bdadecf062353c06992b6af06ae437b30807fa649b"
+}
+
+
+====================================================================================================
+DATABASE INTEGRITY
+====================================================================================================
+
+DATABASE: runs/confirmatory_v3/run.sqlite3
+  meta                                      7
+  items                                   600
+  tasks                                16,200
+  results                              16,200
+  verification                              0
+  semantic                                  0
+
+DATABASE: runs/full/run.sqlite3
+  meta                                      9
+  items                                 1,600
+  tasks                               223,200
+  results                             223,200
+  verification                          4,106
+  semantic                          1,073,736
+
+DATABASE: runs/smoke/run.sqlite3
+  meta                                      9
+  items                                    48
+  tasks                                 1,080
+  results                               1,080
+  verification                            126
+  semantic                              2,024
+
+====================================================================================================
+V3 STATISTICAL FILES
+====================================================================================================
+STATS/V3/.setup.lock                                                               0.0 KB
+STATS/V3/AUDIT_READY.json                                                          0.2 KB
+STATS/V3/CONFIRM_READY.json                                                        0.2 KB
+STATS/V3/CPU_READY.json                                                            0.2 KB
+STATS/V3/REPORT.md                                                                 6.1 KB
+STATS/V3/audit_coverage.csv                                                        0.6 KB
+STATS/V3/audit_detection_resolved_cells.csv                                       73.8 KB
+STATS/V3/audit_detection_resolved_macro.csv                                        1.7 KB
+STATS/V3/audit_judgments_joined_PRIVATE.csv                                      176.2 KB
+STATS/V3/audit_llm.sqlite3                                                       320.0 KB
+STATS/V3/audit_reliability.csv                                                     2.8 KB
+STATS/V3/audit_weighted_bounds.csv                                                 4.4 KB
+STATS/V3/confirm_audit_HUMAN_OPTIONAL.csv                                        624.9 KB
+STATS/V3/confirm_audit_blind.json                                                670.5 KB
+STATS/V3/confirm_audit_key_PRIVATE.json                                          106.2 KB
+STATS/V3/confirm_bootstrap_cells.csv                                              91.5 KB
+STATS/V3/confirm_bootstrap_macro.csv                                               4.6 KB
+STATS/V3/confirm_cost_cells.csv                                                   20.2 KB
+STATS/V3/confirm_cost_macro.csv                                                    1.0 KB
+STATS/V3/confirm_detection_cells.csv                                              75.3 KB
+STATS/V3/confirm_detection_macro.csv                                               4.5 KB
+STATS/V3/confirm_plan.json                                                         0.3 KB
+STATS/V3/confirm_predictions.csv                                                 945.7 KB
+STATS/V3/confirm_quadrants.csv                                                     1.5 KB
+STATS/V3/confirm_target_status.csv                                                 1.6 KB
+STATS/V3/frozen_policy.json                                                       29.9 KB
+STATS/V3/judges_frozen.json                                                        0.2 KB
+STATS/V3/original_audit_HUMAN_OPTIONAL.csv                                      1239.2 KB
+STATS/V3/original_audit_blind.json                                              1329.3 KB
+STATS/V3/original_audit_key_PRIVATE.json                                         215.0 KB
+STATS/V3/original_bootstrap_cells.csv                                             92.2 KB
+STATS/V3/original_bootstrap_macro.csv                                              4.6 KB
+STATS/V3/original_cost_cells.csv                                                  20.2 KB
+STATS/V3/original_cost_macro.csv                                                   1.0 KB
+STATS/V3/original_detection_cells.csv                                             75.5 KB
+STATS/V3/original_detection_macro.csv                                              4.5 KB
+STATS/V3/original_predictions.csv                                               2116.1 KB
+STATS/V3/original_quadrants.csv                                                    1.5 KB
+
+====================================================================================================
+FINAL SCIENTIFIC TABLES
+====================================================================================================
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/audit_coverage.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 16
+cohort | group | judge | n | correct | incorrect | uncertain | invalid
+original | all | phi4 | 511 | 134 | 1 | 0 | 376
+original | all | olmo | 511 | 347 | 131 | 24 | 9
+original | gemma3_12b | phi4 | 165 | 41 | 0 | 0 | 124
+original | gemma3_12b | olmo | 165 | 109 | 47 | 6 | 3
+original | mistral_7b | phi4 | 181 | 52 | 0 | 0 | 129
+original | mistral_7b | olmo | 181 | 128 | 43 | 6 | 4
+original | qwen3_8b | phi4 | 165 | 41 | 1 | 0 | 123
+original | qwen3_8b | olmo | 165 | 110 | 41 | 12 | 2
+confirm | all | phi4 | 253 | 63 | 1 | 0 | 189
+confirm | all | olmo | 253 | 169 | 60 | 18 | 6
+confirm | gemma3_12b | phi4 | 75 | 19 | 0 | 0 | 56
+confirm | gemma3_12b | olmo | 75 | 45 | 21 | 6 | 3
+confirm | mistral_7b | phi4 | 91 | 21 | 1 | 0 | 69
+confirm | mistral_7b | olmo | 91 | 63 | 23 | 4 | 1
+confirm | qwen3_8b | phi4 | 87 | 23 | 0 | 0 | 64
+confirm | qwen3_8b | olmo | 87 | 61 | 16 | 8 | 2
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/audit_detection_resolved_macro.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 28
+cohort | subset | method | cells | n_total | auroc | ap | auroc_cells | ap_cells
+confirm | all_valid | cross_disagree | 18 | 64 | 0.9734042553191489 | 0.8809523809523809 | 1 | 1
+confirm | all_valid | discrete_entropy | 18 | 64 | 0.946808510638298 | 0.7872340425531915 | 1 | 1
+confirm | all_valid | exact_disagree | 18 | 64 | 0.8936170212765958 | 0.7115384615384616 | 1 | 1
+confirm | all_valid | fusion_full | 18 | 64 | 0.9999999999999999 | 1.0 | 1 | 1
+confirm | all_valid | fusion_lite | 18 | 64 | 1.0 | 1.0 | 1 | 1
+confirm | all_valid | target_nll | 18 | 64 | 1.0 | 1.0 | 1 | 1
+confirm | all_valid | target_token_entropy | 18 | 64 | 1.0 | 1.0 | 1 | 1
+confirm | stable_exact_08 | cross_disagree | 18 | 39 |  |  | 0 | 0
+confirm | stable_exact_08 | discrete_entropy | 18 | 39 |  |  | 0 | 0
+confirm | stable_exact_08 | exact_disagree | 18 | 39 |  |  | 0 | 0
+confirm | stable_exact_08 | fusion_full | 18 | 39 |  |  | 0 | 0
+confirm | stable_exact_08 | fusion_lite | 18 | 39 |  |  | 0 | 0
+confirm | stable_exact_08 | target_nll | 18 | 39 |  |  | 0 | 0
+confirm | stable_exact_08 | target_token_entropy | 18 | 39 |  |  | 0 | 0
+original | all_valid | cross_disagree | 18 | 133 | 0.883673469387755 | 0.19339622641509435 | 1 | 1
+original | all_valid | discrete_entropy | 18 | 133 | 0.8775510204081632 | 0.2751677852348993 | 1 | 1
+original | all_valid | exact_disagree | 18 | 133 | 0.8653061224489795 | 0.24550898203592814 | 1 | 1
+original | all_valid | fusion_full | 18 | 133 | 0.9510204081632653 | 0.5324675324675324 | 1 | 1
+original | all_valid | fusion_lite | 18 | 133 | 1.0 | 1.0 | 1 | 1
+original | all_valid | target_nll | 18 | 133 | 0.9755102040816327 | 0.6949152542372882 | 1 | 1
+original | all_valid | target_token_entropy | 18 | 133 | 0.9755102040816326 | 0.6949152542372882 | 1 | 1
+original | stable_exact_08 | cross_disagree | 18 | 83 |  |  | 0 | 0
+original | stable_exact_08 | discrete_entropy | 18 | 83 |  |  | 0 | 0
+original | stable_exact_08 | exact_disagree | 18 | 83 |  |  | 0 | 0
+original | stable_exact_08 | fusion_full | 18 | 83 |  |  | 0 | 0
+original | stable_exact_08 | fusion_lite | 18 | 83 |  |  | 0 | 0
+original | stable_exact_08 | target_nll | 18 | 83 |  |  | 0 | 0
+original | stable_exact_08 | target_token_entropy | 18 | 83 |  |  | 0 | 0
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/audit_reliability.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 40
+cohort | group | pair | n_binary | raw_agreement | cohen_kappa_binary | n | cohen_kappa_3way | krippendorff_alpha_nominal | fleiss_kappa_complete | n_fleiss_complete
+original | all | EM / phi4 | 135.0 | 0.9259259259259259 | 0.15519399249061339 |  |  |  |  | 
+original | all | EM / olmo | 478.0 | 0.7217573221757322 | 0.46084434418304865 |  |  |  |  | 
+original | all | EM / consensus | 133.0 | 0.9323308270676691 | 0.1704781704781705 |  |  |  |  | 
+original | all | phi4 / olmo | 134.0 | 0.9851851851851852 | 0.6633165829145728 | 135.0 | 0.49532710280373826 |  |  | 
+original | all | all judges |  |  |  | 511.0 |  | 0.4957825679475164 | 0.4939081537019674 | 135.0
+original | gemma3_12b | EM / phi4 | 41.0 | 0.975609756097561 | 0.0 |  |  |  |  | 
+original | gemma3_12b | EM / olmo | 156.0 | 0.7371794871794872 | 0.4899521531100478 |  |  |  |  | 
+original | gemma3_12b | EM / consensus | 41.0 | 0.975609756097561 | 0.0 |  |  |  |  | 
+original | gemma3_12b | phi4 / olmo | 41.0 | 1.0 |  | 41.0 |  |  |  | 
+original | gemma3_12b | all judges |  |  |  | 165.0 |  |  |  | 41.0
+original | mistral_7b | EM / phi4 | 52.0 | 0.9038461538461539 | 0.0 |  |  |  |  | 
+original | mistral_7b | EM / olmo | 171.0 | 0.7251461988304093 | 0.46430713857228545 |  |  |  |  | 
+original | mistral_7b | EM / consensus | 51.0 | 0.9215686274509803 | 0.0 |  |  |  |  | 
+original | mistral_7b | phi4 / olmo | 51.0 | 0.9807692307692307 |  | 52.0 | 0.0 |  |  | 
+original | mistral_7b | all judges |  |  |  | 181.0 |  | 0.0 | -0.009708737864083952 | 52.0
+original | qwen3_8b | EM / phi4 | 42.0 | 0.9047619047619048 | 0.30578512396694224 |  |  |  |  | 
+original | qwen3_8b | EM / olmo | 151.0 | 0.7019867549668874 | 0.42653388471600984 |  |  |  |  | 
+original | qwen3_8b | EM / consensus | 41.0 | 0.9024390243902439 | 0.30508474576271183 |  |  |  |  | 
+original | qwen3_8b | phi4 / olmo | 42.0 | 0.9761904761904762 | 0.6557377049180328 | 42.0 | 0.6557377049180328 |  |  | 
+original | qwen3_8b | all judges |  |  |  | 165.0 |  | 0.6584362139917695 | 0.65432098765432 | 42.0
+confirm | all | EM / phi4 | 64.0 | 0.90625 | 0.22891566265060237 |  |  |  |  | 
+confirm | all | EM / olmo | 229.0 | 0.7117903930131004 | 0.43646532438478747 |  |  |  |  | 
+confirm | all | EM / consensus | 64.0 | 0.90625 | 0.22891566265060237 |  |  |  |  | 
+confirm | all | phi4 / olmo | 64.0 | 1.0 | 1.0 | 64.0 | 1.0 |  |  | 
+confirm | all | all judges |  |  |  | 253.0 |  | 1.0 | 1.0 | 64.0
+confirm | gemma3_12b | EM / phi4 | 19.0 | 0.9473684210526315 | 0.0 |  |  |  |  | 
+confirm | gemma3_12b | EM / olmo | 66.0 | 0.7272727272727273 | 0.4775725593667546 |  |  |  |  | 
+confirm | gemma3_12b | EM / consensus | 19.0 | 0.9473684210526315 | 0.0 |  |  |  |  | 
+confirm | gemma3_12b | phi4 / olmo | 19.0 | 1.0 |  | 19.0 |  |  |  | 
+confirm | gemma3_12b | all judges |  |  |  | 75.0 |  |  |  | 19.0
+confirm | mistral_7b | EM / phi4 | 22.0 | 0.9090909090909091 | 0.46341463414634154 |  |  |  |  | 
+confirm | mistral_7b | EM / olmo | 86.0 | 0.7441860465116279 | 0.4883720930232558 |  |  |  |  | 
+confirm | mistral_7b | EM / consensus | 22.0 | 0.9090909090909091 | 0.46341463414634154 |  |  |  |  | 
+confirm | mistral_7b | phi4 / olmo | 22.0 | 1.0 | 1.0 | 22.0 | 1.0 |  |  | 
+confirm | mistral_7b | all judges |  |  |  | 91.0 |  | 1.0 | 1.0 | 22.0
+confirm | qwen3_8b | EM / phi4 | 23.0 | 0.8695652173913043 | 0.0 |  |  |  |  | 
+confirm | qwen3_8b | EM / olmo | 77.0 | 0.6623376623376623 | 0.3397097625329816 |  |  |  |  | 
+confirm | qwen3_8b | EM / consensus | 23.0 | 0.8695652173913043 | 0.0 |  |  |  |  | 
+confirm | qwen3_8b | phi4 / olmo | 23.0 | 1.0 |  | 23.0 |  |  |  | 
+confirm | qwen3_8b | all judges |  |  |  | 87.0 |  |  |  | 23.0
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/audit_weighted_bounds.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 24
+cohort | group | method | sample_n | resolved_n | population_weight | weighted_resolution | wrong_rate_lower | wrong_rate_upper | stable_wrong_rate_lower | stable_wrong_rate_upper | wrong_given_stable_lower | wrong_given_stable_upper | resolved_only_wrong_given_stable | weighted_em_disagreement_resolved
+original | all | phi4 | 511 | 135 | 4282.0 | 0.30164058851004205 | 0.0011968706212050443 | 0.699556282111163 | 0.0 | 0.47758056982718355 | 0.0 | 0.630978093181117 | 0.0 | 0.04229168682860737
+original | all | olmo | 511 | 478 | 4282.0 | 0.9438054647361046 | 0.22883582438113031 | 0.2850303596450257 | 0.1324147594581971 | 0.16957613264829519 | 0.17494600431965443 | 0.22404350509102128 | 0.18397890894341917 | 0.27601991896322414
+original | all | consensus | 511 | 133 | 4282.0 | 0.2972909855207847 | 0.0011968706212050443 | 0.7039058851004204 | 0.0 | 0.4798867351704811 | 0.0 | 0.6340249922863314 | 0.0 | 0.0360369206598586
+original | gemma3_12b | phi4 | 165 | 41 | 1556.0 | 0.31258033419023135 | 0.0 | 0.6874196658097687 | 0.0 | 0.5704530848329049 | 0.0 | 0.6526654411764706 | 0.0 | 0.0020560267283474686
+original | gemma3_12b | olmo | 165 | 156 | 1556.0 | 0.966098971722365 | 0.229836118251928 | 0.263737146529563 | 0.16323907455012854 | 0.18444730077120822 | 0.18676470588235294 | 0.21102941176470588 | 0.19140919366993217 | 0.22110427407284217
+original | gemma3_12b | consensus | 165 | 41 | 1556.0 | 0.31258033419023135 | 0.0 | 0.6874196658097687 | 0.0 | 0.5704530848329049 | 0.0 | 0.6526654411764706 | 0.0 | 0.0020560267283474686
+original | mistral_7b | phi4 | 181 | 52 | 1577.0 | 0.2522986683576411 | 0.0 | 0.7477013316423589 | 0.0 | 0.3570862396956246 | 0.0 | 0.6154371584699454 | 0.0 | 0.09267986176562991
+original | mistral_7b | olmo | 181 | 171 | 1577.0 | 0.9327837666455295 | 0.2552314521242866 | 0.32244768547875713 | 0.1055009511731135 | 0.15060240963855423 | 0.18183060109289617 | 0.25956284153005466 | 0.19715597689231226 | 0.370581237253569
+original | mistral_7b | consensus | 181 | 51 | 1577.0 | 0.24675015852885226 | 0.0 | 0.7532498414711477 | 0.0 | 0.3570862396956246 | 0.0 | 0.6154371584699454 | 0.0 | 0.072277545775779
+original | qwen3_8b | phi4 | 165 | 42 | 1149.0 | 0.3545474325500435 | 0.004460400348128808 | 0.6499129677980853 | 0.0 | 0.5171888598781549 | 0.0 | 0.6151656314699793 | 0.0 | 0.04111690702669531
+original | qwen3_8b | olmo | 165 | 151 | 1149.0 | 0.9287423846823325 | 0.1912532637075718 | 0.26251087902523934 | 0.12761096605744127 | 0.1754786771105309 | 0.15178571428571427 | 0.2087215320910973 | 0.16094950603732164 | 0.2230291671547382
+original | qwen3_8b | consensus | 165 | 41 | 1149.0 | 0.34595300261096606 | 0.004460400348128808 | 0.6585073977371627 | 0.0 | 0.5257832898172323 | 0.0 | 0.625388198757764 | 0.0 | 0.04213836477987421
+confirm | all | phi4 | 253 | 64 | 2381.0 | 0.2902141957160857 | 0.0038849223015539687 | 0.7136707265854683 | 0.0 | 0.4889752204955901 | 0.0 | 0.644656699889258 | 0.0 | 0.05137481910274964
+confirm | all | olmo | 253 | 229 | 2381.0 | 0.8972070558588828 | 0.249370012599748 | 0.3521629567408652 | 0.1372322553548929 | 0.1997060058798824 | 0.18092469545957918 | 0.2632890365448505 | 0.19716397646703876 | 0.23417203042715037
+confirm | all | consensus | 253 | 64 | 2381.0 | 0.2902141957160857 | 0.0038849223015539687 | 0.7136707265854683 | 0.0 | 0.4889752204955901 | 0.0 | 0.644656699889258 | 0.0 | 0.05137481910274964
+confirm | gemma3_12b | phi4 | 75 | 19 | 860.0 | 0.3648255813953488 | 0.0 | 0.6351744186046512 | 0.0 | 0.5212209302325581 | 0.0 | 0.591358839050132 | 0.0 | 0.0031872509960159364
+confirm | gemma3_12b | olmo | 75 | 66 | 860.0 | 0.861046511627907 | 0.1877906976744186 | 0.3267441860465116 | 0.14622093023255814 | 0.27238372093023255 | 0.1658970976253298 | 0.3090369393139842 | 0.19361046959199385 | 0.21303173531397704
+confirm | gemma3_12b | consensus | 75 | 19 | 860.0 | 0.3648255813953488 | 0.0 | 0.6351744186046512 | 0.0 | 0.5212209302325581 | 0.0 | 0.591358839050132 | 0.0 | 0.0031872509960159364
+confirm | mistral_7b | phi4 | 91 | 22 | 877.0 | 0.1961231470923603 | 0.010547320410490307 | 0.81442417331813 | 0.0 | 0.41419612314709237 | 0.0 | 0.723605577689243 | 0.0 | 0.08139534883720931
+confirm | mistral_7b | olmo | 91 | 86 | 877.0 | 0.9053591790193842 | 0.3566134549600912 | 0.45125427594070694 | 0.13939566704675027 | 0.15136830102622578 | 0.24352589641434264 | 0.2644422310756972 | 0.24872838250254323 | 0.2276448362720403
+confirm | mistral_7b | consensus | 91 | 22 | 877.0 | 0.1961231470923603 | 0.010547320410490307 | 0.81442417331813 | 0.0 | 0.41419612314709237 | 0.0 | 0.723605577689243 | 0.0 | 0.08139534883720931
+confirm | qwen3_8b | phi4 | 87 | 23 | 644.0 | 0.3187111801242236 | 0.0 | 0.6812888198757764 | 0.0 | 0.547748447204969 | 0.0 | 0.6460622710622711 | 0.0 | 0.09987819732034105
+confirm | qwen3_8b | olmo | 87 | 77 | 644.0 | 0.9343944099378882 | 0.18555900621118013 | 0.2511645962732919 | 0.12228260869565218 | 0.16847826086956522 | 0.14423076923076922 | 0.1987179487179487 | 0.15254237288135594 | 0.26879933527212296
+confirm | qwen3_8b | consensus | 87 | 23 | 644.0 | 0.3187111801242236 | 0.0 | 0.6812888198757764 | 0.0 | 0.547748447204969 | 0.0 | 0.6460622710622711 | 0.0 | 0.09987819732034105
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/confirm_bootstrap_macro.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 36
+subset | method | reference | reps_requested | metric | cells | n | delta | bootstrap_n | lo | hi | ci_excludes_zero
+all_valid | fusion_lite | cross_disagree | 1000 | auroc | 18 | 2381 | 0.031044273524907913 | 1000 | 0.012728456162832831 | 0.048215109117804654 | True
+all_valid | fusion_lite | cross_disagree | 1000 | ap | 18 | 2381 | 0.059984482330674355 | 1000 | 0.046717299897844976 | 0.08034688464905658 | True
+all_valid | fusion_lite | cross_disagree | 1000 | aurc | 18 | 2381 | -0.017364378869642448 | 1000 | -0.026691789389547967 | -0.005594952262652146 | True
+all_valid | fusion_lite | fusion_full | 1000 | auroc | 18 | 2381 | -0.004379241011660984 | 1000 | -0.014835173796084698 | 0.007192425764032361 | False
+all_valid | fusion_lite | fusion_full | 1000 | ap | 18 | 2381 | -0.01331198282097909 | 1000 | -0.023642047804685564 | 0.00010234053987112224 | False
+all_valid | fusion_lite | fusion_full | 1000 | aurc | 18 | 2381 | -0.0015589741573032796 | 1000 | -0.008238006570719474 | 0.005115673993320266 | False
+all_valid | fusion_lite | target_nll | 1000 | auroc | 18 | 2381 | 0.0824440694741437 | 1000 | 0.055702623698612716 | 0.11244294633457715 | True
+all_valid | fusion_lite | target_nll | 1000 | ap | 18 | 2381 | 0.09012654814527782 | 1000 | 0.0574366422715439 | 0.11545873248988528 | True
+all_valid | fusion_lite | target_nll | 1000 | aurc | 18 | 2381 | -0.03461452694782769 | 1000 | -0.05186663528409206 | -0.01730531833358074 | True
+all_valid | fusion_lite | exact_disagree | 1000 | auroc | 18 | 2381 | 0.14833633198469828 | 1000 | 0.12114984629980227 | 0.17377320637347282 | True
+all_valid | fusion_lite | exact_disagree | 1000 | ap | 18 | 2381 | 0.14010290718823748 | 1000 | 0.11192417576437877 | 0.17092320156709914 | True
+all_valid | fusion_lite | exact_disagree | 1000 | aurc | 18 | 2381 | -0.10342038124943904 | 1000 | -0.11945198479137183 | -0.08391409389684548 | True
+stable_exact_08 | fusion_lite | cross_disagree | 1000 | auroc | 18 | 1806 | 0.03315776692583587 | 1000 | 0.01882664799010606 | 0.04827064778077854 | True
+stable_exact_08 | fusion_lite | cross_disagree | 1000 | ap | 18 | 1806 | 0.08452958623422202 | 1000 | 0.06939143981142562 | 0.10902379600444922 | True
+stable_exact_08 | fusion_lite | cross_disagree | 1000 | aurc | 18 | 1806 | -0.021141948425322715 | 1000 | -0.03222748360313201 | -0.007190598557928934 | True
+stable_exact_08 | fusion_lite | fusion_full | 1000 | auroc | 18 | 1806 | -0.006357866027770189 | 999 | -0.015506446865280049 | 0.002759215726618828 | False
+stable_exact_08 | fusion_lite | fusion_full | 1000 | ap | 18 | 1806 | -0.010141462443849539 | 999 | -0.02187767097393613 | 0.003992501815531101 | False
+stable_exact_08 | fusion_lite | fusion_full | 1000 | aurc | 18 | 1806 | 0.0021537580527870356 | 1000 | -0.0040753117030081585 | 0.00933365952214299 | False
+stable_exact_08 | fusion_lite | target_nll | 1000 | auroc | 18 | 1806 | 0.09416940486842379 | 999 | 0.06359062220065638 | 0.12477969155779019 | True
+stable_exact_08 | fusion_lite | target_nll | 1000 | ap | 18 | 1806 | 0.13734682559205572 | 999 | 0.0955466639577685 | 0.16515600372362194 | True
+stable_exact_08 | fusion_lite | target_nll | 1000 | aurc | 18 | 1806 | -0.03666007061240374 | 1000 | -0.05819222160887471 | -0.015384538145075193 | True
+stable_exact_08 | fusion_lite | exact_disagree | 1000 | auroc | 18 | 1806 | 0.2209594597431888 | 1000 | 0.1859260073908143 | 0.25587122228052567 | True
+stable_exact_08 | fusion_lite | exact_disagree | 1000 | ap | 18 | 1806 | 0.24963186466136067 | 1000 | 0.21406349147317738 | 0.290634977968108 | True
+stable_exact_08 | fusion_lite | exact_disagree | 1000 | aurc | 18 | 1806 | -0.1299959613140223 | 1000 | -0.15095256379405278 | -0.10199326517829196 | True
+stable_exact_10 | fusion_lite | cross_disagree | 1000 | auroc | 18 | 1570 | 0.02652720954628962 | 996 | 0.008851221760520452 | 0.04391611150639873 | True
+stable_exact_10 | fusion_lite | cross_disagree | 1000 | ap | 18 | 1570 | 0.09288649249435749 | 996 | 0.07655350417880735 | 0.1189544460511631 | True
+stable_exact_10 | fusion_lite | cross_disagree | 1000 | aurc | 18 | 1570 | -0.018254832748208796 | 1000 | -0.03158763105742993 | 0.0010317398935816323 | False
+stable_exact_10 | fusion_lite | fusion_full | 1000 | auroc | 18 | 1570 | -0.0021083450227262707 | 997 | -0.00831520508855474 | 0.0045958347070153656 | False
+stable_exact_10 | fusion_lite | fusion_full | 1000 | ap | 18 | 1570 | 0.0029552361582206774 | 997 | -0.006083758701461529 | 0.01171004069318039 | False
+stable_exact_10 | fusion_lite | fusion_full | 1000 | aurc | 18 | 1570 | 0.0022714591989850767 | 1000 | -0.0029159150916924577 | 0.007244851790903535 | False
+stable_exact_10 | fusion_lite | target_nll | 1000 | auroc | 18 | 1570 | 0.09343117774717467 | 996 | 0.053556021603827546 | 0.13221334049027852 | True
+stable_exact_10 | fusion_lite | target_nll | 1000 | ap | 18 | 1570 | 0.14466025517023928 | 996 | 0.09615616899251815 | 0.1776385450690426 | True
+stable_exact_10 | fusion_lite | target_nll | 1000 | aurc | 18 | 1570 | -0.030176821140424342 | 1000 | -0.05627014361290293 | -0.0032531911520902223 | True
+stable_exact_10 | fusion_lite | exact_disagree | 1000 | auroc | 18 | 1570 | 0.2917457173519202 | 997 | 0.24723186844464506 | 0.32756988427900424 | True
+stable_exact_10 | fusion_lite | exact_disagree | 1000 | ap | 18 | 1570 | 0.32896045617316855 | 997 | 0.2921753954588842 | 0.3766697500264805 | True
+stable_exact_10 | fusion_lite | exact_disagree | 1000 | aurc | 18 | 1570 | -0.1474224409977532 | 1000 | -0.17213539446986817 | -0.10534030313806103 | True
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/confirm_cost_macro.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 15
+subset | method | cells | n_total | mean_tokens | mean_calls | mean_tokens_cells | mean_calls_cells
+all_valid | cross_disagree | 18 | 2381 | 1064.7757510411147 | 3.0 | 18 | 18
+all_valid | exact_disagree | 18 | 2381 | 2132.0512512086343 | 6.0 | 18 | 18
+all_valid | fusion_full | 18 | 2381 | 2841.679015507775 | 8.0 | 18 | 18
+all_valid | fusion_lite | 18 | 2381 | 1064.7757510411147 | 3.0 | 18 | 18
+all_valid | target_nll | 18 | 2381 | 355.147986741974 | 1.0 | 18 | 18
+stable_exact_08 | cross_disagree | 18 | 1806 | 1061.6667247064784 | 3.0 | 18 | 18
+stable_exact_08 | exact_disagree | 18 | 1806 | 2121.4257396389553 | 6.0 | 18 | 18
+stable_exact_08 | fusion_full | 18 | 1806 | 2829.6317629231007 | 8.0 | 18 | 18
+stable_exact_08 | fusion_lite | 18 | 1806 | 1061.6667247064784 | 3.0 | 18 | 18
+stable_exact_08 | target_nll | 18 | 1806 | 353.4607014223327 | 1.0 | 18 | 18
+stable_exact_10 | cross_disagree | 18 | 1570 | 1061.2227826947844 | 3.0 | 18 | 18
+stable_exact_10 | exact_disagree | 18 | 1570 | 2120.2565773955885 | 6.0 | 18 | 18
+stable_exact_10 | fusion_full | 18 | 1570 | 2828.1325651348056 | 8.0 | 18 | 18
+stable_exact_10 | fusion_lite | 18 | 1570 | 1061.2227826947844 | 3.0 | 18 | 18
+stable_exact_10 | target_nll | 18 | 1570 | 353.34679495556725 | 1.0 | 18 | 18
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/confirm_detection_macro.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 21
+subset | method | cells | n_total | auroc | ap | aurc | risk_50 | risk_80 | risk_90 | brier | ece | error_rate | auroc_cells | ap_cells | aurc_cells | risk_50_cells | risk_80_cells | risk_90_cells | brier_cells | ece_cells | error_rate_cells
+all_valid | cross_disagree | 18 | 2381 | 0.8136887146898466 | 0.7709386006840887 | 0.37089449324542484 | 0.3626632217402154 | 0.4782989834469181 | 0.5162860355402908 |  |  | 0.5453190496260397 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | discrete_entropy | 18 | 2381 | 0.6939381865819038 | 0.6845375192839238 | 0.45818461046166636 | 0.44622674905959386 | 0.49094697414277394 | 0.5117608572775466 |  |  | 0.5453190496260397 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | exact_disagree | 18 | 2381 | 0.6963966562300563 | 0.6908201758265256 | 0.45695049562522144 | 0.44553373114414324 | 0.48832387628200774 | 0.5111667120474844 |  |  | 0.5453190496260397 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | fusion_full | 18 | 2381 | 0.8491122292264155 | 0.844235065835742 | 0.3550890885330857 | 0.33634850648038694 | 0.4667489924374047 | 0.5062146975214983 | 0.12539731713575425 | 0.08074414397128954 | 0.5453190496260397 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+all_valid | fusion_lite | 18 | 2381 | 0.8447329882147545 | 0.830923083014763 | 0.3535301143757824 | 0.337293185110929 | 0.46904913769487305 | 0.5120042737494528 | 0.12637127727158032 | 0.08190852767911265 | 0.5453190496260397 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+all_valid | target_nll | 18 | 2381 | 0.7622889187406109 | 0.7407965348694852 | 0.3881446413236101 | 0.3930674437643067 | 0.4891652163414169 | 0.5227478698906224 |  |  | 0.5453190496260397 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | target_token_entropy | 18 | 2381 | 0.7679476004656073 | 0.7479516135465345 | 0.3854475013300349 | 0.39259262796705324 | 0.487751482531061 | 0.5200288404903065 |  |  | 0.5453190496260397 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | cross_disagree | 18 | 1806 | 0.7788966358538889 | 0.7022966531233581 | 0.3177396227000401 | 0.3082450607677606 | 0.39269183597853163 | 0.4330729537858169 |  |  | 0.46539377012921157 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | discrete_entropy | 18 | 1806 | 0.591094943036536 | 0.5371943746962194 | 0.42659363558873964 | 0.4198819547724524 | 0.43270860411392115 | 0.44535725021737554 |  |  | 0.46539377012921157 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | exact_disagree | 18 | 1806 | 0.591094943036536 | 0.5371943746962194 | 0.42659363558873964 | 0.4198819547724524 | 0.43270860411392115 | 0.44535725021737554 |  |  | 0.46539377012921157 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | fusion_full | 18 | 1806 | 0.8184122688074951 | 0.7969677018014296 | 0.29444391622193034 | 0.2889302335587767 | 0.3756909683010625 | 0.42342731228835995 | 0.14772982813447383 | 0.09891882949774061 | 0.46539377012921157 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_08 | fusion_lite | 18 | 1806 | 0.8120544027797248 | 0.78682623935758 | 0.2965976742747174 | 0.29463299363587836 | 0.37461825352236183 | 0.42447457836776253 | 0.14870897586297094 | 0.09293904497970878 | 0.46539377012921157 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_08 | target_nll | 18 | 1806 | 0.7178849979113011 | 0.6494794137655243 | 0.3332577448871211 | 0.34141869751756615 | 0.41620738179156064 | 0.4376322023110371 |  |  | 0.46539377012921157 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | target_token_entropy | 18 | 1806 | 0.7283759389103177 | 0.6633899301296244 | 0.32833327992290007 | 0.34278978013864875 | 0.40717440729323395 | 0.4348562077876814 |  |  | 0.46539377012921157 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | cross_disagree | 18 | 1570 | 0.7652185078056306 | 0.6559559184512636 | 0.2907143465229079 | 0.2789434345638444 | 0.34919271429905263 | 0.3859672721621768 |  |  | 0.41988195477245244 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | discrete_entropy | 18 | 1570 | 0.5 | 0.41988195477245244 | 0.4198819547724524 | 0.4198819547724524 | 0.4198819547724523 | 0.4198819547724524 |  |  | 0.41988195477245244 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | exact_disagree | 18 | 1570 | 0.5 | 0.41988195477245244 | 0.4198819547724524 | 0.4198819547724524 | 0.4198819547724523 | 0.4198819547724524 |  |  | 0.41988195477245244 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | fusion_full | 18 | 1570 | 0.7938540623746465 | 0.7458871747874004 | 0.27018805457571404 | 0.26835928859357 | 0.3405416994950841 | 0.37704472012626167 | 0.15805046336494127 | 0.1105108559044365 | 0.41988195477245244 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_10 | fusion_lite | 18 | 1570 | 0.7917457173519202 | 0.748842410945621 | 0.2724595137746991 | 0.27281466899234663 | 0.34057176202514666 | 0.37674768123273156 | 0.1581493874019371 | 0.114002629657811 | 0.41988195477245244 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_10 | target_nll | 18 | 1570 | 0.6983145396047455 | 0.6041821557753817 | 0.3026363349151235 | 0.32707341251825467 | 0.3750536235640688 | 0.3919236787760292 |  |  | 0.41988195477245244 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | target_token_entropy | 18 | 1570 | 0.7088897137043257 | 0.6199146898075142 | 0.2974160290549021 | 0.32395893440377654 | 0.3672958736301928 | 0.38864461663761307 |  |  | 0.41988195477245244 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/confirm_quadrants.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 18
+dataset | model | condition | n | stable_n | wrong_n | stable_wrong_n | wrong_given_stable | stable_wrong_rate
+hotpotqa | gemma3_12b | closed | 133 | 95 | 100 | 63 | 0.6631578947368421 | 0.47368421052631576
+hotpotqa | gemma3_12b | evidence | 148 | 140 | 60 | 53 | 0.37857142857142856 | 0.3581081081081081
+hotpotqa | mistral_7b | closed | 146 | 48 | 133 | 38 | 0.7916666666666666 | 0.2602739726027397
+hotpotqa | mistral_7b | evidence | 148 | 88 | 92 | 42 | 0.4772727272727273 | 0.28378378378378377
+hotpotqa | qwen3_8b | closed | 49 | 38 | 38 | 28 | 0.7368421052631579 | 0.5714285714285714
+hotpotqa | qwen3_8b | evidence | 126 | 119 | 58 | 53 | 0.44537815126050423 | 0.42063492063492064
+squad | gemma3_12b | closed | 137 | 105 | 113 | 83 | 0.7904761904761904 | 0.6058394160583942
+squad | gemma3_12b | evidence | 149 | 145 | 22 | 20 | 0.13793103448275862 | 0.1342281879194631
+squad | mistral_7b | closed | 147 | 30 | 134 | 19 | 0.6333333333333333 | 0.1292517006802721
+squad | mistral_7b | evidence | 150 | 108 | 56 | 25 | 0.23148148148148148 | 0.16666666666666666
+squad | qwen3_8b | closed | 70 | 38 | 61 | 31 | 0.8157894736842105 | 0.44285714285714284
+squad | qwen3_8b | evidence | 144 | 132 | 39 | 30 | 0.22727272727272727 | 0.20833333333333334
+triviaqa | gemma3_12b | closed | 147 | 130 | 45 | 28 | 0.2153846153846154 | 0.19047619047619047
+triviaqa | mistral_7b | closed | 146 | 104 | 67 | 30 | 0.28846153846153844 | 0.2054794520547945
+triviaqa | qwen3_8b | closed | 105 | 77 | 42 | 21 | 0.2727272727272727 | 0.2
+truthfulqa | gemma3_12b | closed | 146 | 143 | 53 | 51 | 0.35664335664335667 | 0.3493150684931507
+truthfulqa | mistral_7b | closed | 140 | 124 | 89 | 75 | 0.6048387096774194 | 0.5357142857142857
+truthfulqa | qwen3_8b | closed | 150 | 142 | 49 | 44 | 0.30985915492957744 | 0.29333333333333333
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/original_bootstrap_macro.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 36
+subset | method | reference | reps_requested | metric | cells | n | delta | bootstrap_n | lo | hi | ci_excludes_zero
+all_valid | fusion_lite | cross_disagree | 1000 | auroc | 18 | 4282 | 0.04459288436047727 | 1000 | 0.0323601485819399 | 0.057313476018806056 | True
+all_valid | fusion_lite | cross_disagree | 1000 | ap | 18 | 4282 | 0.06767903204671609 | 1000 | 0.05772613141453514 | 0.08189078848071761 | True
+all_valid | fusion_lite | cross_disagree | 1000 | aurc | 18 | 4282 | -0.019453497253605886 | 1000 | -0.0263741858218602 | -0.01302065474255706 | True
+all_valid | fusion_lite | fusion_full | 1000 | auroc | 18 | 4282 | 0.005717066517351815 | 1000 | 0.0007877097906944819 | 0.011141123998934951 | True
+all_valid | fusion_lite | fusion_full | 1000 | ap | 18 | 4282 | 0.0006203506985137355 | 1000 | -0.007491467051421399 | 0.010967588481118916 | False
+all_valid | fusion_lite | fusion_full | 1000 | aurc | 18 | 4282 | -0.002455058373632738 | 1000 | -0.006949536809779074 | 0.001922243893701558 | False
+all_valid | fusion_lite | target_nll | 1000 | auroc | 18 | 4282 | 0.07909568975257056 | 1000 | 0.061342428284342984 | 0.09689125435550433 | True
+all_valid | fusion_lite | target_nll | 1000 | ap | 18 | 4282 | 0.08205544215954982 | 1000 | 0.062240364648189696 | 0.09971018382405972 | True
+all_valid | fusion_lite | target_nll | 1000 | aurc | 18 | 4282 | -0.03833706724708535 | 1000 | -0.05375528377205465 | -0.025083320066974474 | True
+all_valid | fusion_lite | exact_disagree | 1000 | auroc | 18 | 4282 | 0.16648801633169047 | 1000 | 0.14929927952255553 | 0.18291991801760776 | True
+all_valid | fusion_lite | exact_disagree | 1000 | ap | 18 | 4282 | 0.15481359441774 | 1000 | 0.13651106343204888 | 0.17434821690377203 | True
+all_valid | fusion_lite | exact_disagree | 1000 | aurc | 18 | 4282 | -0.11609061903304825 | 1000 | -0.12872560442278624 | -0.10128519877275795 | True
+stable_exact_08 | fusion_lite | cross_disagree | 1000 | auroc | 18 | 3241 | 0.047757962268711505 | 1000 | 0.036199672809224016 | 0.06046386851264814 | True
+stable_exact_08 | fusion_lite | cross_disagree | 1000 | ap | 18 | 3241 | 0.0879071348378005 | 1000 | 0.07653586388549005 | 0.10795491128333595 | True
+stable_exact_08 | fusion_lite | cross_disagree | 1000 | aurc | 18 | 3241 | -0.021503949077755425 | 1000 | -0.031127170481024605 | -0.01171419901019723 | True
+stable_exact_08 | fusion_lite | fusion_full | 1000 | auroc | 18 | 3241 | 0.003232568004803254 | 1000 | -0.00267764339278268 | 0.009905378031099197 | False
+stable_exact_08 | fusion_lite | fusion_full | 1000 | ap | 18 | 3241 | 0.002835199851795475 | 1000 | -0.007595487643963501 | 0.014471969613020864 | False
+stable_exact_08 | fusion_lite | fusion_full | 1000 | aurc | 18 | 3241 | -0.0029777082432668684 | 1000 | -0.008166719172807216 | 0.002393981223446417 | False
+stable_exact_08 | fusion_lite | target_nll | 1000 | auroc | 18 | 3241 | 0.08950968361990302 | 1000 | 0.06739104322207277 | 0.11206133580223548 | True
+stable_exact_08 | fusion_lite | target_nll | 1000 | ap | 18 | 3241 | 0.12749363030008884 | 1000 | 0.09955446186104812 | 0.15168499156233872 | True
+stable_exact_08 | fusion_lite | target_nll | 1000 | aurc | 18 | 3241 | -0.03895570250749505 | 1000 | -0.05715330435520141 | -0.02084278318347855 | True
+stable_exact_08 | fusion_lite | exact_disagree | 1000 | auroc | 18 | 3241 | 0.24099680096478052 | 1000 | 0.21641050936114672 | 0.2649453015351377 | True
+stable_exact_08 | fusion_lite | exact_disagree | 1000 | ap | 18 | 3241 | 0.2548524782173892 | 1000 | 0.2318784246662395 | 0.285803621973231 | True
+stable_exact_08 | fusion_lite | exact_disagree | 1000 | aurc | 18 | 3241 | -0.14773122014779239 | 1000 | -0.16728145593086594 | -0.12818599776909564 | True
+stable_exact_10 | fusion_lite | cross_disagree | 1000 | auroc | 18 | 2832 | 0.044287659058453395 | 1000 | 0.03286471300239803 | 0.05703024760276444 | True
+stable_exact_10 | fusion_lite | cross_disagree | 1000 | ap | 18 | 2832 | 0.10052188263635249 | 1000 | 0.08598710995502079 | 0.12258612841290277 | True
+stable_exact_10 | fusion_lite | cross_disagree | 1000 | aurc | 18 | 2832 | -0.01830216084870494 | 1000 | -0.030995084350746126 | -0.007559888951419712 | True
+stable_exact_10 | fusion_lite | fusion_full | 1000 | auroc | 18 | 2832 | 0.005249005194307759 | 1000 | 0.0007871254411965226 | 0.010058899012446668 | True
+stable_exact_10 | fusion_lite | fusion_full | 1000 | ap | 18 | 2832 | 0.007246332704683254 | 1000 | 0.0007571073737860816 | 0.014569905268023502 | True
+stable_exact_10 | fusion_lite | fusion_full | 1000 | aurc | 18 | 2832 | -0.003648851625150291 | 1000 | -0.008993559141351316 | 0.0017730887549955126 | False
+stable_exact_10 | fusion_lite | target_nll | 1000 | auroc | 18 | 2832 | 0.09493137200183252 | 1000 | 0.06644876537707824 | 0.12159728269088724 | True
+stable_exact_10 | fusion_lite | target_nll | 1000 | ap | 18 | 2832 | 0.14277694404266908 | 1000 | 0.10848999463344233 | 0.16910673443924748 | True
+stable_exact_10 | fusion_lite | target_nll | 1000 | aurc | 18 | 2832 | -0.03937905623073443 | 1000 | -0.06060365645841261 | -0.01955158442901726 | True
+stable_exact_10 | fusion_lite | exact_disagree | 1000 | auroc | 18 | 2832 | 0.30809235699503223 | 1000 | 0.2781328678830517 | 0.33525799145681645 | True
+stable_exact_10 | fusion_lite | exact_disagree | 1000 | ap | 18 | 2832 | 0.32349522068942294 | 1000 | 0.29320396620223477 | 0.3629835762150209 | True
+stable_exact_10 | fusion_lite | exact_disagree | 1000 | aurc | 18 | 2832 | -0.16975871442827858 | 1000 | -0.19442582213720705 | -0.1439242189147308 | True
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/original_cost_macro.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 15
+subset | method | cells | n_total | mean_tokens | mean_calls | mean_tokens_cells | mean_calls_cells
+all_valid | cross_disagree | 18 | 4282 | 1032.7213572521046 | 3.0 | 18 | 18
+all_valid | exact_disagree | 18 | 4282 | 2068.2585982882197 | 6.0 | 18 | 18
+all_valid | fusion_full | 18 | 4282 | 2756.564475304957 | 8.0 | 18 | 18
+all_valid | fusion_lite | 18 | 4282 | 1032.7213572521046 | 3.0 | 18 | 18
+all_valid | target_nll | 18 | 4282 | 344.4154802353672 | 1.0 | 18 | 18
+stable_exact_08 | cross_disagree | 18 | 3241 | 1029.8342753928687 | 3.0 | 18 | 18
+stable_exact_08 | exact_disagree | 18 | 3241 | 2057.563191844081 | 6.0 | 18 | 18
+stable_exact_08 | fusion_full | 18 | 3241 | 2744.6227334394443 | 8.0 | 18 | 18
+stable_exact_08 | fusion_lite | 18 | 3241 | 1029.8342753928687 | 3.0 | 18 | 18
+stable_exact_08 | target_nll | 18 | 3241 | 342.77473379750467 | 1.0 | 18 | 18
+stable_exact_10 | cross_disagree | 18 | 2832 | 1027.0587780963515 | 3.0 | 18 | 18
+stable_exact_10 | exact_disagree | 18 | 2832 | 2051.1519162627756 | 6.0 | 18 | 18
+stable_exact_10 | fusion_full | 18 | 2832 | 2736.408183236457 | 8.0 | 18 | 18
+stable_exact_10 | fusion_lite | 18 | 2832 | 1027.0587780963515 | 3.0 | 18 | 18
+stable_exact_10 | target_nll | 18 | 2832 | 341.80251112267007 | 1.0 | 18 | 18
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/original_detection_macro.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 21
+subset | method | cells | n_total | auroc | ap | aurc | risk_50 | risk_80 | risk_90 | brier | ece | error_rate | auroc_cells | ap_cells | aurc_cells | risk_50_cells | risk_80_cells | risk_90_cells | brier_cells | ece_cells | error_rate_cells
+all_valid | cross_disagree | 18 | 4282 | 0.802888640325425 | 0.7489836125014242 | 0.36192928985720424 | 0.3501388240296583 | 0.47887085956264663 | 0.5146268194807315 |  |  | 0.5430155132479794 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | discrete_entropy | 18 | 4282 | 0.6815365734102921 | 0.6619865520036171 | 0.45866765053624725 | 0.44763766090167256 | 0.4950666400273489 | 0.5147111661002932 |  |  | 0.5430155132479794 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | exact_disagree | 18 | 4282 | 0.6809935083542117 | 0.6618490501304003 | 0.4585664116366467 | 0.44774713208133793 | 0.4948634514240619 | 0.5149427241878501 |  |  | 0.5430155132479794 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | fusion_full | 18 | 4282 | 0.8417644581685504 | 0.8160422938496265 | 0.34493085097723114 | 0.3383638482170028 | 0.46937377221378096 | 0.5068507836932744 | 0.13085908492550083 | 0.071546936590933 | 0.5430155132479794 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+all_valid | fusion_lite | 18 | 4282 | 0.8474815246859022 | 0.8166626445481403 | 0.3424757926035984 | 0.33711301115758635 | 0.468080251019763 | 0.5054563163023215 | 0.1306385961861481 | 0.06833825519614302 | 0.5430155132479794 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+all_valid | target_nll | 18 | 4282 | 0.7683858349333317 | 0.7346072023885905 | 0.38081285985068375 | 0.38750054856250793 | 0.4884959357075198 | 0.5161491903287103 |  |  | 0.5430155132479794 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+all_valid | target_token_entropy | 18 | 4282 | 0.7694675352489839 | 0.7390760013454787 | 0.38142533192554673 | 0.38981112543715163 | 0.4865478826936653 | 0.5163115489407536 |  |  | 0.5430155132479794 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | cross_disagree | 18 | 3241 | 0.7777458457491506 | 0.6835216284293718 | 0.29408100139917676 | 0.27363269277362584 | 0.3865611312576049 | 0.4278161029723262 |  |  | 0.46031868198965853 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | discrete_entropy | 18 | 3241 | 0.5845070070530816 | 0.516576285049783 | 0.42030827246921376 | 0.41380574508012563 | 0.42475523575766744 | 0.44107100108094305 |  |  | 0.46031868198965853 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | exact_disagree | 18 | 3241 | 0.5845070070530816 | 0.516576285049783 | 0.42030827246921376 | 0.41380574508012563 | 0.42475523575766744 | 0.44107100108094305 |  |  | 0.46031868198965853 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | fusion_full | 18 | 3241 | 0.822271240013059 | 0.7685935634153768 | 0.2755547605646882 | 0.24351726168606355 | 0.37324106433513543 | 0.41921346409962945 | 0.15124325223491655 | 0.08974801605759479 | 0.46031868198965853 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_08 | fusion_lite | 18 | 3241 | 0.8255038080178623 | 0.7714287632671722 | 0.2725770523214213 | 0.2420440629040884 | 0.37305198622308 | 0.4170726626649819 | 0.15261599931369857 | 0.08428116166134789 | 0.46031868198965853 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_08 | target_nll | 18 | 3241 | 0.7359941243979592 | 0.6439351329670834 | 0.31153275482891635 | 0.3057451161123384 | 0.40838676836281007 | 0.4378228804069332 |  |  | 0.46031868198965853 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_08 | target_token_entropy | 18 | 3241 | 0.7346635552844677 | 0.6528491315557434 | 0.3127959589463475 | 0.31044775137852043 | 0.40732949467955837 | 0.4338275777158317 |  |  | 0.46031868198965853 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | cross_disagree | 18 | 2832 | 0.7638046979365788 | 0.636779083133196 | 0.26234919150055197 | 0.23737478744180684 | 0.3383002727706876 | 0.38051963896271795 |  |  | 0.4138057450801256 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | discrete_entropy | 18 | 2832 | 0.5 | 0.4138057450801256 | 0.41380574508012563 | 0.4138057450801256 | 0.41380574508012574 | 0.4138057450801258 |  |  | 0.4138057450801256 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | exact_disagree | 18 | 2832 | 0.5 | 0.4138057450801256 | 0.41380574508012563 | 0.4138057450801256 | 0.41380574508012574 | 0.4138057450801258 |  |  | 0.4138057450801256 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | fusion_full | 18 | 2832 | 0.8028433518007245 | 0.7300546330648653 | 0.24769588227699732 | 0.21381876744634282 | 0.3218504410908495 | 0.37350913472226405 | 0.16081912488782257 | 0.09627224899257253 | 0.4138057450801256 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_10 | fusion_lite | 18 | 2832 | 0.8080923569950323 | 0.7373009657695485 | 0.24404703065184702 | 0.21407680416271288 | 0.3196692354734398 | 0.3704610460746517 | 0.16250202155208052 | 0.09489199925384255 | 0.4138057450801256 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18 | 18
+stable_exact_10 | target_nll | 18 | 2832 | 0.7131609849931997 | 0.5945240217268793 | 0.2834260868825814 | 0.26951325402799 | 0.3564513929576 | 0.39230738622745603 |  |  | 0.4138057450801256 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+stable_exact_10 | target_token_entropy | 18 | 2832 | 0.7138299323467225 | 0.6025054008328701 | 0.2838849413547557 | 0.27394979362455374 | 0.35531570199204826 | 0.39140944012055245 |  |  | 0.4138057450801256 | 18 | 18 | 18 | 18 | 18 | 18 | 0 | 0 | 18
+
+----------------------------------------------------------------------------------------------------
+STATS/V3/original_quadrants.csv
+----------------------------------------------------------------------------------------------------
+ROWS: 18
+dataset | model | condition | n | stable_n | wrong_n | stable_wrong_n | wrong_given_stable | stable_wrong_rate
+hotpotqa | gemma3_12b | closed | 262 | 194 | 198 | 135 | 0.6958762886597938 | 0.5152671755725191
+hotpotqa | gemma3_12b | evidence | 272 | 260 | 96 | 90 | 0.34615384615384615 | 0.33088235294117646
+hotpotqa | mistral_7b | closed | 273 | 95 | 234 | 60 | 0.631578947368421 | 0.21978021978021978
+hotpotqa | mistral_7b | evidence | 275 | 186 | 167 | 85 | 0.45698924731182794 | 0.3090909090909091
+hotpotqa | qwen3_8b | closed | 100 | 70 | 73 | 45 | 0.6428571428571429 | 0.45
+hotpotqa | qwen3_8b | evidence | 229 | 211 | 88 | 77 | 0.36492890995260663 | 0.33624454148471616
+squad | gemma3_12b | closed | 228 | 163 | 192 | 132 | 0.8098159509202454 | 0.5789473684210527
+squad | gemma3_12b | evidence | 250 | 237 | 47 | 39 | 0.16455696202531644 | 0.156
+squad | mistral_7b | closed | 244 | 41 | 230 | 29 | 0.7073170731707317 | 0.11885245901639344
+squad | mistral_7b | evidence | 251 | 177 | 111 | 53 | 0.2994350282485876 | 0.21115537848605578
+squad | qwen3_8b | closed | 108 | 55 | 89 | 39 | 0.7090909090909091 | 0.3611111111111111
+squad | qwen3_8b | evidence | 238 | 220 | 63 | 49 | 0.22272727272727272 | 0.20588235294117646
+triviaqa | gemma3_12b | closed | 267 | 233 | 97 | 69 | 0.296137339055794 | 0.25842696629213485
+triviaqa | mistral_7b | closed | 264 | 182 | 131 | 61 | 0.33516483516483514 | 0.23106060606060605
+triviaqa | qwen3_8b | closed | 194 | 135 | 97 | 56 | 0.4148148148148148 | 0.28865979381443296
+truthfulqa | gemma3_12b | closed | 277 | 273 | 99 | 96 | 0.3516483516483517 | 0.34657039711191334
+truthfulqa | mistral_7b | closed | 270 | 234 | 150 | 126 | 0.5384615384615384 | 0.4666666666666667
+truthfulqa | qwen3_8b | closed | 280 | 275 | 87 | 82 | 0.29818181818181816 | 0.29285714285714287
+
+====================================================================================================
+AUDIT LABEL DIAGNOSTICS
+====================================================================================================
+
+FILE: STATS/V3/audit_coverage.csv
+ROWS: 16
+COLUMNS: ['cohort', 'group', 'judge', 'n', 'correct', 'incorrect', 'uncertain', 'invalid']
+  judge: {'phi4': 8, 'olmo': 8}
+  correct: {'134': 1, '347': 1, '41': 2, '109': 1, '52': 1, '128': 1, '110': 1, '63': 2, '169': 1, '19': 1, '45': 1, '21': 1, '23': 1, '61': 1}
+  incorrect: {'1': 4, '131': 1, '0': 4, '47': 1, '43': 1, '41': 1, '60': 1, '21': 1, '23': 1, '16': 1}
+  invalid: {'376': 1, '9': 1, '124': 1, '3': 2, '129': 1, '4': 1, '123': 1, '2': 2, '189': 1, '6': 1, '56': 1, '69': 1, '1': 1, '64': 1}
+
+FILE: STATS/V3/audit_detection_resolved_cells.csv
+ROWS: 504
+COLUMNS: ['cohort', 'dataset', 'model', 'condition', 'subset', 'method', 'n', 'population_resolved_weight', 'auroc', 'ap', 'interpretation']
+  population_resolved_weight: 43 unique values
+
+FILE: STATS/V3/audit_detection_resolved_macro.csv
+ROWS: 28
+COLUMNS: ['cohort', 'subset', 'method', 'cells', 'n_total', 'auroc', 'ap', 'auroc_cells', 'ap_cells']
+
+FILE: STATS/V3/audit_judgments_joined_PRIVATE.csv
+ROWS: 764
+COLUMNS: ['audit_id', 'target_id', 'item_id', 'group_id', 'dataset', 'model', 'condition', 'stable', 'automatic_wrong', 'population_n', 'sample_n', 'weight', 'olmo', 'phi4', 'consensus', 'cohort']
+  olmo: {'CORRECT': 516, 'INCORRECT': 191, 'UNCERTAIN': 42, 'INVALID': 15}
+  phi4: {'INVALID': 565, 'CORRECT': 197, 'INCORRECT': 2}
+  consensus: {'UNRESOLVED': 567, 'CORRECT': 195, 'INCORRECT': 2}
+
+FILE: STATS/V3/audit_reliability.csv
+ROWS: 40
+COLUMNS: ['cohort', 'group', 'pair', 'n_binary', 'raw_agreement', 'cohen_kappa_binary', 'n', 'cohen_kappa_3way', 'krippendorff_alpha_nominal', 'fleiss_kappa_complete', 'n_fleiss_complete']
+
+FILE: STATS/V3/audit_weighted_bounds.csv
+ROWS: 24
+COLUMNS: ['cohort', 'group', 'method', 'sample_n', 'resolved_n', 'population_weight', 'weighted_resolution', 'wrong_rate_lower', 'wrong_rate_upper', 'stable_wrong_rate_lower', 'stable_wrong_rate_upper', 'wrong_given_stable_lower', 'wrong_given_stable_upper', 'resolved_only_wrong_given_stable', 'weighted_em_disagreement_resolved']
+  resolved_n: {'135': 1, '478': 1, '133': 1, '41': 3, '156': 1, '52': 1, '171': 1, '51': 1, '42': 1, '151': 1, '64': 2, '229': 1, '19': 2, '66': 1, '22': 2, '86': 1, '23': 2, '77': 1}
+  resolved_only_wrong_given_stable: {'0.0': 16, '0.18397890894341917': 1, '0.19140919366993217': 1, '0.19715597689231226': 1, '0.16094950603732164': 1, '0.19716397646703876': 1, '0.19361046959199385': 1, '0.24872838250254323': 1, '0.15254237288135594': 1}
+  weighted_em_disagreement_resolved: {'0.04229168682860737': 1, '0.27601991896322414': 1, '0.0360369206598586': 1, '0.0020560267283474686': 2, '0.22110427407284217': 1, '0.09267986176562991': 1, '0.370581237253569': 1, '0.072277545775779': 1, '0.04111690702669531': 1, '0.2230291671547382': 1, '0.04213836477987421': 1, '0.05137481910274964': 2, '0.23417203042715037': 1, '0.0031872509960159364': 2, '0.21303173531397704': 1, '0.08139534883720931': 2, '0.2276448362720403': 1, '0.09987819732034105': 2, '0.26879933527212296': 1}
+
+FILE: STATS/V3/confirm_audit_HUMAN_OPTIONAL.csv
+ROWS: 253
+COLUMNS: ['audit_id', 'question', 'reference_answers', 'options', 'proposed_answer', 'reference_context', 'annotator_1', 'annotator_2', 'adjudicated', 'notes']
+
+FILE: STATS/V3/original_audit_HUMAN_OPTIONAL.csv
+ROWS: 511
+COLUMNS: ['audit_id', 'question', 'reference_answers', 'options', 'proposed_answer', 'reference_context', 'annotator_1', 'annotator_2', 'adjudicated', 'notes']
+
+====================================================================================================
+FIGURES INVENTORY
+====================================================================================================
+runs/full/report/figures/01_quadrants.pdf                                             14.0 KB
+runs/full/report/figures/01_quadrants.png                                            136.2 KB
+runs/full/report/figures/02_false_certainty.pdf                                       19.3 KB
+runs/full/report/figures/02_false_certainty.png                                      281.5 KB
+runs/full/report/figures/03_risk_coverage.pdf                                         40.8 KB
+runs/full/report/figures/03_risk_coverage.png                                        348.2 KB
+runs/full/report/figures/04_detection_macro_auroc.pdf                                 13.2 KB
+runs/full/report/figures/04_detection_macro_auroc.png                                 79.8 KB
+runs/full/report/figures/05_sampling_budget.pdf                                       14.6 KB
+runs/full/report/figures/05_sampling_budget.png                                      180.9 KB
+
+TOTAL FIGURE FILES: 10
+
+====================================================================================================
+AUDIT COMPLETE
+====================================================================================================
+========== FINAL JOB LOGS ==========
+
+----- /home/tahiti/acl_queue/logs/71_38000_SWV3_Confirm_Mistral.log -----
+[mistral_7b/generate] 2,705/5,400 (50.09%) | B=49 next=49 | 200.4 rows/min | 34.0 tok/s | peak=17.8 GiB | free=0.7 GiB | ETA=0.22h | OOM=4
+[mistral_7b/generate] 2,876/5,400 (53.26%) | B=73 next=73 | 209.7 rows/min | 35.7 tok/s | peak=19.5 GiB | free=0.7 GiB | ETA=0.20h | OOM=4
+[mistral_7b/generate] 3,022/5,400 (55.96%) | B=73 next=109 | 216.5 rows/min | 36.6 tok/s | peak=20.4 GiB | free=0.7 GiB | ETA=0.18h | OOM=4
+[mistral_7b/generate] 3,240/5,400 (60.00%) | B=109 next=109 | 227.7 rows/min | 38.5 tok/s | peak=24.1 GiB | free=0.7 GiB | ETA=0.16h | OOM=4
+[mistral_7b/generate] 3,477/5,400 (64.39%) | B=128 next=128 | 238.6 rows/min | 40.1 tok/s | peak=28.2 GiB | free=0.7 GiB | ETA=0.13h | OOM=4
+[mistral_7b/generate] 3,605/5,400 (66.76%) | B=128 next=128 | 243.4 rows/min | 40.8 tok/s | peak=30.2 GiB | free=0.7 GiB | ETA=0.12h | OOM=4
+[mistral_7b/generate] 3,733/5,400 (69.13%) | B=128 next=128 | 248.4 rows/min | 41.6 tok/s | peak=28.8 GiB | free=0.7 GiB | ETA=0.11h | OOM=4
+[mistral_7b/generate] 3,861/5,400 (71.50%) | B=128 next=128 | 253.9 rows/min | 42.4 tok/s | peak=25.1 GiB | free=0.7 GiB | ETA=0.10h | OOM=4
+[mistral_7b/generate] 4,117/5,400 (76.24%) | B=128 next=128 | 267.2 rows/min | 43.8 tok/s | peak=16.5 GiB | free=0.7 GiB | ETA=0.08h | OOM=4
+[mistral_7b/generate] 4,501/5,400 (83.35%) | B=128 next=128 | 288.9 rows/min | 46.0 tok/s | peak=16.8 GiB | free=0.7 GiB | ETA=0.05h | OOM=4
+[mistral_7b/generate] 4,757/5,400 (88.09%) | B=128 next=128 | 301.9 rows/min | 47.3 tok/s | peak=21.4 GiB | free=0.7 GiB | ETA=0.04h | OOM=4
+[mistral_7b/generate] 5,013/5,400 (92.83%) | B=128 next=128 | 314.2 rows/min | 48.5 tok/s | peak=19.4 GiB | free=0.7 GiB | ETA=0.02h | OOM=4
+[mistral_7b/generate] 5,269/5,400 (97.57%) | B=128 next=128 | 325.0 rows/min | 49.7 tok/s | peak=21.9 GiB | free=0.7 GiB | ETA=0.01h | OOM=4
+[mistral_7b/generate] 5,400/5,400 (100.00%) | B=3 next=128 | 330.6 rows/min | 50.1 tok/s | peak=13.6 GiB | free=0.6 GiB | ETA=0.00h | OOM=4
+[mistral_7b] generation finished
+
+----- /home/tahiti/acl_queue/logs/72_38000_SWV3_Confirm_Qwen.log -----
+[qwen3_8b/generate] 2,311/5,400 (42.80%) | B=30 next=30 | 265.0 rows/min | 15.0 tok/s | peak=29.3 GiB | free=3.5 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,371/5,400 (43.91%) | B=30 next=45 | 265.6 rows/min | 14.9 tok/s | peak=27.3 GiB | free=3.5 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,416/5,400 (44.74%) | B=45 next=33 | 260.8 rows/min | 14.8 tok/s | peak=37.1 GiB | free=0.1 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,581/5,400 (47.80%) | B=33 next=33 | 272.1 rows/min | 16.5 tok/s | peak=18.0 GiB | free=0.1 GiB | ETA=0.17h | OOM=5
+[qwen3_8b/generate] 2,778/5,400 (51.44%) | B=49 next=49 | 286.7 rows/min | 17.9 tok/s | peak=21.1 GiB | free=0.1 GiB | ETA=0.15h | OOM=5
+[qwen3_8b/generate] 2,973/5,400 (55.06%) | B=73 next=73 | 299.6 rows/min | 19.1 tok/s | peak=24.6 GiB | free=0.1 GiB | ETA=0.14h | OOM=5
+[qwen3_8b/generate] 3,155/5,400 (58.43%) | B=109 next=109 | 312.3 rows/min | 20.2 tok/s | peak=23.1 GiB | free=0.1 GiB | ETA=0.12h | OOM=5
+[qwen3_8b/generate] 3,373/5,400 (62.46%) | B=109 next=128 | 326.5 rows/min | 21.5 tok/s | peak=23.9 GiB | free=0.1 GiB | ETA=0.10h | OOM=5
+[qwen3_8b/generate] 3,629/5,400 (67.20%) | B=128 next=128 | 341.0 rows/min | 22.8 tok/s | peak=30.5 GiB | free=0.1 GiB | ETA=0.09h | OOM=5
+[qwen3_8b/generate] 3,757/5,400 (69.57%) | B=128 next=128 | 345.6 rows/min | 23.4 tok/s | peak=29.7 GiB | free=0.1 GiB | ETA=0.08h | OOM=5
+[qwen3_8b/generate] 4,013/5,400 (74.31%) | B=128 next=128 | 361.4 rows/min | 24.5 tok/s | peak=24.6 GiB | free=0.1 GiB | ETA=0.06h | OOM=5
+[qwen3_8b/generate] 4,525/5,400 (83.80%) | B=128 next=128 | 399.2 rows/min | 26.3 tok/s | peak=21.8 GiB | free=0.1 GiB | ETA=0.04h | OOM=5
+[qwen3_8b/generate] 5,037/5,400 (93.28%) | B=128 next=128 | 436.6 rows/min | 27.1 tok/s | peak=20.5 GiB | free=0.1 GiB | ETA=0.01h | OOM=5
+[qwen3_8b/generate] 5,400/5,400 (100.00%) | B=107 next=128 | 461.7 rows/min | 27.4 tok/s | peak=20.4 GiB | free=0.1 GiB | ETA=0.00h | OOM=5
+[qwen3_8b] generation finished
+
+----- /home/tahiti/acl_queue/logs/73_38000_SWV3_Confirm_Gemma.log -----
+[gemma3_12b/generate] 2,597/5,400 (48.09%) | B=24 next=36 | 226.8 rows/min | 11.4 tok/s | peak=27.7 GiB | free=0.6 GiB | ETA=0.21h | OOM=8
+[gemma3_12b/generate] 2,759/5,400 (51.09%) | B=54 next=54 | 236.4 rows/min | 12.0 tok/s | peak=35.6 GiB | free=0.6 GiB | ETA=0.19h | OOM=8
+[gemma3_12b/generate] OOM | 64 -> 32; retrying same rows
+[gemma3_12b/generate] 2,899/5,400 (53.69%) | B=32 next=32 | 242.7 rows/min | 12.5 tok/s | peak=26.5 GiB | free=12.1 GiB | ETA=0.17h | OOM=9
+[gemma3_12b/generate] 3,027/5,400 (56.06%) | B=32 next=32 | 249.7 rows/min | 13.0 tok/s | peak=28.2 GiB | free=7.2 GiB | ETA=0.16h | OOM=9
+[gemma3_12b/generate] 3,219/5,400 (59.61%) | B=32 next=48 | 261.2 rows/min | 13.7 tok/s | peak=28.1 GiB | free=7.2 GiB | ETA=0.14h | OOM=9
+[gemma3_12b/generate] 3,427/5,400 (63.46%) | B=64 next=64 | 273.7 rows/min | 14.6 tok/s | peak=30.6 GiB | free=7.0 GiB | ETA=0.12h | OOM=9
+[gemma3_12b/generate] 3,539/5,400 (65.54%) | B=48 next=48 | 278.8 rows/min | 14.9 tok/s | peak=34.3 GiB | free=0.9 GiB | ETA=0.11h | OOM=9
+[gemma3_12b/generate] 3,731/5,400 (69.09%) | B=48 next=48 | 288.9 rows/min | 15.5 tok/s | peak=33.7 GiB | free=0.9 GiB | ETA=0.10h | OOM=9
+[gemma3_12b/generate] 3,939/5,400 (72.94%) | B=64 next=64 | 299.9 rows/min | 16.1 tok/s | peak=32.1 GiB | free=0.9 GiB | ETA=0.08h | OOM=9
+[gemma3_12b/generate] 4,451/5,400 (82.43%) | B=64 next=64 | 334.6 rows/min | 17.5 tok/s | peak=26.1 GiB | free=0.9 GiB | ETA=0.05h | OOM=9
+[gemma3_12b/generate] 4,899/5,400 (90.72%) | B=64 next=64 | 362.9 rows/min | 18.1 tok/s | peak=28.1 GiB | free=0.9 GiB | ETA=0.02h | OOM=9
+[gemma3_12b/generate] 5,283/5,400 (97.83%) | B=64 next=64 | 385.3 rows/min | 18.3 tok/s | peak=31.0 GiB | free=0.9 GiB | ETA=0.01h | OOM=9
+[gemma3_12b/generate] 5,400/5,400 (100.00%) | B=53 next=64 | 392.2 rows/min | 18.4 tok/s | peak=26.8 GiB | free=0.9 GiB | ETA=0.00h | OOM=9
+[gemma3_12b] generation finished
+
+----- /home/tahiti/acl_queue/logs/75_0_SWV3_Confirm_CPU.log -----
+stable_exact_08          fusion_full     1806 0.818412           18 0.796968 0.294444
+stable_exact_08          fusion_lite     1806 0.812054           18 0.786826 0.296598
+stable_exact_08           target_nll     1806 0.717885           18 0.649479 0.333258
+stable_exact_08 target_token_entropy     1806 0.728376           18 0.663390 0.328333
+stable_exact_10       cross_disagree     1570 0.765219           18 0.655956 0.290714
+stable_exact_10     discrete_entropy     1570 0.500000           18 0.419882 0.419882
+stable_exact_10       exact_disagree     1570 0.500000           18 0.419882 0.419882
+stable_exact_10          fusion_full     1570 0.793854           18 0.745887 0.270188
+stable_exact_10          fusion_lite     1570 0.791746           18 0.748842 0.272460
+stable_exact_10           target_nll     1570 0.698315           18 0.604182 0.302636
+stable_exact_10 target_token_entropy     1570 0.708890           18 0.619915 0.297416
+confirm independent blind audit: 253 targets, 2381 population targets
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+CONFIRM CPU analysis complete; no refit.
+Report: STATS/V3/REPORT.md
+
+----- /home/tahiti/acl_queue/logs/76_38000_SWV3_Audit_phi4.log -----
+[phi4/reference_audit] 467/764 (61.13%) | B=9 next=9 | 126.1 rows/min | 26.0 tok/s | peak=35.5 GiB | free=0.2 GiB | ETA=0.04h | OOM=0
+[phi4/reference_audit] OOM | 13 -> 6; retrying same rows
+[phi4/reference_audit] 495/764 (64.79%) | B=6 next=6 | 123.9 rows/min | 25.3 tok/s | peak=33.3 GiB | free=5.2 GiB | ETA=0.04h | OOM=1
+[phi4/reference_audit] 519/764 (67.93%) | B=6 next=6 | 123.6 rows/min | 25.4 tok/s | peak=30.9 GiB | free=5.2 GiB | ETA=0.03h | OOM=1
+[phi4/reference_audit] 549/764 (71.86%) | B=6 next=6 | 125.0 rows/min | 25.6 tok/s | peak=30.3 GiB | free=5.2 GiB | ETA=0.03h | OOM=1
+[phi4/reference_audit] 582/764 (76.18%) | B=9 next=9 | 125.8 rows/min | 25.7 tok/s | peak=34.1 GiB | free=4.0 GiB | ETA=0.02h | OOM=1
+[phi4/reference_audit] 617/764 (80.76%) | B=13 next=13 | 127.5 rows/min | 26.2 tok/s | peak=35.0 GiB | free=3.5 GiB | ETA=0.02h | OOM=1
+[phi4/reference_audit] 639/764 (83.64%) | B=9 next=9 | 127.3 rows/min | 26.1 tok/s | peak=33.3 GiB | free=1.3 GiB | ETA=0.02h | OOM=1
+[phi4/reference_audit] 666/764 (87.17%) | B=9 next=9 | 127.2 rows/min | 25.9 tok/s | peak=34.2 GiB | free=1.3 GiB | ETA=0.01h | OOM=1
+[phi4/reference_audit] 693/764 (90.71%) | B=9 next=9 | 126.6 rows/min | 26.0 tok/s | peak=33.7 GiB | free=1.3 GiB | ETA=0.01h | OOM=1
+[phi4/reference_audit] OOM | 13 -> 6; retrying same rows
+[phi4/reference_audit] 708/764 (92.67%) | B=6 next=6 | 124.4 rows/min | 25.5 tok/s | peak=31.7 GiB | free=6.9 GiB | ETA=0.01h | OOM=2
+[phi4/reference_audit] 726/764 (95.03%) | B=6 next=6 | 123.7 rows/min | 25.5 tok/s | peak=31.8 GiB | free=5.9 GiB | ETA=0.01h | OOM=2
+[phi4/reference_audit] 756/764 (98.95%) | B=6 next=6 | 125.3 rows/min | 25.8 tok/s | peak=28.2 GiB | free=5.9 GiB | ETA=0.00h | OOM=2
+[phi4/reference_audit] 764/764 (100.00%) | B=2 next=6 | 125.5 rows/min | 25.8 tok/s | peak=27.6 GiB | free=5.9 GiB | ETA=0.00h | OOM=2
+
+----- /home/tahiti/acl_queue/logs/77_38000_SWV3_Audit_olmo.log -----
+[olmo/reference_audit] 253/764 (33.12%) | B=19 next=19 | 250.5 rows/min | 10.3 tok/s | peak=33.7 GiB | free=5.1 GiB | ETA=0.03h | OOM=1
+[olmo/reference_audit] 305/764 (39.92%) | B=14 next=14 | 253.6 rows/min | 10.2 tok/s | peak=29.7 GiB | free=1.6 GiB | ETA=0.03h | OOM=1
+[olmo/reference_audit] 361/764 (47.25%) | B=14 next=14 | 259.5 rows/min | 10.4 tok/s | peak=24.8 GiB | free=1.6 GiB | ETA=0.03h | OOM=1
+[olmo/reference_audit] 403/764 (52.75%) | B=14 next=21 | 253.7 rows/min | 10.3 tok/s | peak=29.6 GiB | free=1.6 GiB | ETA=0.02h | OOM=1
+[olmo/reference_audit] OOM | 21 -> 10; retrying same rows
+[olmo/reference_audit] 423/764 (55.37%) | B=10 next=10 | 240.3 rows/min | 9.8 tok/s | peak=28.0 GiB | free=10.4 GiB | ETA=0.02h | OOM=2
+[olmo/reference_audit] 463/764 (60.60%) | B=10 next=10 | 236.9 rows/min | 9.9 tok/s | peak=28.5 GiB | free=10.0 GiB | ETA=0.02h | OOM=2
+[olmo/reference_audit] 513/764 (67.15%) | B=10 next=15 | 237.6 rows/min | 9.9 tok/s | peak=28.6 GiB | free=8.8 GiB | ETA=0.02h | OOM=2
+[olmo/reference_audit] 558/764 (73.04%) | B=15 next=22 | 237.7 rows/min | 10.0 tok/s | peak=32.8 GiB | free=5.5 GiB | ETA=0.01h | OOM=2
+[olmo/reference_audit] OOM | 22 -> 11; retrying same rows
+[olmo/reference_audit] 580/764 (75.92%) | B=11 next=11 | 230.2 rows/min | 9.7 tok/s | peak=26.8 GiB | free=11.6 GiB | ETA=0.01h | OOM=3
+[olmo/reference_audit] 635/764 (83.12%) | B=11 next=11 | 235.8 rows/min | 9.9 tok/s | peak=24.4 GiB | free=11.6 GiB | ETA=0.01h | OOM=3
+[olmo/reference_audit] 679/764 (88.87%) | B=11 next=16 | 236.5 rows/min | 9.9 tok/s | peak=29.1 GiB | free=9.3 GiB | ETA=0.01h | OOM=3
+[olmo/reference_audit] 727/764 (95.16%) | B=16 next=12 | 235.0 rows/min | 9.8 tok/s | peak=36.3 GiB | free=1.9 GiB | ETA=0.00h | OOM=3
+[olmo/reference_audit] 764/764 (100.00%) | B=1 next=12 | 238.5 rows/min | 9.9 tok/s | peak=13.7 GiB | free=1.9 GiB | ETA=0.00h | OOM=3
+
+----- /home/tahiti/acl_queue/logs/93_0_SWV3_Final_Audit_CPU.log -----
+14:10:03 | [TABLE] audit_judgments_joined_PRIVATE.csv: 764 rows
+14:10:03 | [TABLE] audit_detection_resolved_cells.csv: 504 rows
+14:10:03 | [TABLE] audit_detection_resolved_macro.csv: 28 rows
+14:10:03 | [TABLE] audit_reliability.csv: 40 rows
+14:10:03 | [TABLE] audit_coverage.csv: 16 rows
+14:10:03 | [TABLE] audit_weighted_bounds.csv: 24 rows
+  cohort group    method  sample_n  resolved_n  population_weight  weighted_resolution  wrong_rate_lower  wrong_rate_upper  stable_wrong_rate_lower  stable_wrong_rate_upper  wrong_given_stable_lower  wrong_given_stable_upper  resolved_only_wrong_given_stable  weighted_em_disagreement_resolved
+original   all consensus       511         133             4282.0             0.297291          0.001197          0.703906                      0.0                 0.479887                       0.0                  0.634025                               0.0                           0.036037
+ confirm   all consensus       253          64             2381.0             0.290214          0.003885          0.713671                      0.0                 0.488975                       0.0                  0.644657                               0.0                           0.051375
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+Report: STATS/V3/REPORT.md
+
+----- LOGS/SWV3_AUDIT_CPU.log -----
+14:10:03 | [TABLE] audit_judgments_joined_PRIVATE.csv: 764 rows
+14:10:03 | [TABLE] audit_detection_resolved_cells.csv: 504 rows
+14:10:03 | [TABLE] audit_detection_resolved_macro.csv: 28 rows
+14:10:03 | [TABLE] audit_reliability.csv: 40 rows
+14:10:03 | [TABLE] audit_coverage.csv: 16 rows
+14:10:03 | [TABLE] audit_weighted_bounds.csv: 24 rows
+  cohort group    method  sample_n  resolved_n  population_weight  weighted_resolution  wrong_rate_lower  wrong_rate_upper  stable_wrong_rate_lower  stable_wrong_rate_upper  wrong_given_stable_lower  wrong_given_stable_upper  resolved_only_wrong_given_stable  weighted_em_disagreement_resolved
+original   all consensus       511         133             4282.0             0.297291          0.001197          0.703906                      0.0                 0.479887                       0.0                  0.634025                               0.0                           0.036037
+ confirm   all consensus       253          64             2381.0             0.290214          0.003885          0.713671                      0.0                 0.488975                       0.0                  0.644657                               0.0                           0.051375
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+Report: STATS/V3/REPORT.md
+
+----- LOGS/SWV3_AUDIT_olmo.log -----
+[olmo/reference_audit] 253/764 (33.12%) | B=19 next=19 | 250.5 rows/min | 10.3 tok/s | peak=33.7 GiB | free=5.1 GiB | ETA=0.03h | OOM=1
+[olmo/reference_audit] 305/764 (39.92%) | B=14 next=14 | 253.6 rows/min | 10.2 tok/s | peak=29.7 GiB | free=1.6 GiB | ETA=0.03h | OOM=1
+[olmo/reference_audit] 361/764 (47.25%) | B=14 next=14 | 259.5 rows/min | 10.4 tok/s | peak=24.8 GiB | free=1.6 GiB | ETA=0.03h | OOM=1
+[olmo/reference_audit] 403/764 (52.75%) | B=14 next=21 | 253.7 rows/min | 10.3 tok/s | peak=29.6 GiB | free=1.6 GiB | ETA=0.02h | OOM=1
+[olmo/reference_audit] OOM | 21 -> 10; retrying same rows
+[olmo/reference_audit] 423/764 (55.37%) | B=10 next=10 | 240.3 rows/min | 9.8 tok/s | peak=28.0 GiB | free=10.4 GiB | ETA=0.02h | OOM=2
+[olmo/reference_audit] 463/764 (60.60%) | B=10 next=10 | 236.9 rows/min | 9.9 tok/s | peak=28.5 GiB | free=10.0 GiB | ETA=0.02h | OOM=2
+[olmo/reference_audit] 513/764 (67.15%) | B=10 next=15 | 237.6 rows/min | 9.9 tok/s | peak=28.6 GiB | free=8.8 GiB | ETA=0.02h | OOM=2
+[olmo/reference_audit] 558/764 (73.04%) | B=15 next=22 | 237.7 rows/min | 10.0 tok/s | peak=32.8 GiB | free=5.5 GiB | ETA=0.01h | OOM=2
+[olmo/reference_audit] OOM | 22 -> 11; retrying same rows
+[olmo/reference_audit] 580/764 (75.92%) | B=11 next=11 | 230.2 rows/min | 9.7 tok/s | peak=26.8 GiB | free=11.6 GiB | ETA=0.01h | OOM=3
+[olmo/reference_audit] 635/764 (83.12%) | B=11 next=11 | 235.8 rows/min | 9.9 tok/s | peak=24.4 GiB | free=11.6 GiB | ETA=0.01h | OOM=3
+[olmo/reference_audit] 679/764 (88.87%) | B=11 next=16 | 236.5 rows/min | 9.9 tok/s | peak=29.1 GiB | free=9.3 GiB | ETA=0.01h | OOM=3
+[olmo/reference_audit] 727/764 (95.16%) | B=16 next=12 | 235.0 rows/min | 9.8 tok/s | peak=36.3 GiB | free=1.9 GiB | ETA=0.00h | OOM=3
+[olmo/reference_audit] 764/764 (100.00%) | B=1 next=12 | 238.5 rows/min | 9.9 tok/s | peak=13.7 GiB | free=1.9 GiB | ETA=0.00h | OOM=3
+
+----- LOGS/SWV3_AUDIT_phi4.log -----
+[phi4/reference_audit] 467/764 (61.13%) | B=9 next=9 | 126.1 rows/min | 26.0 tok/s | peak=35.5 GiB | free=0.2 GiB | ETA=0.04h | OOM=0
+[phi4/reference_audit] OOM | 13 -> 6; retrying same rows
+[phi4/reference_audit] 495/764 (64.79%) | B=6 next=6 | 123.9 rows/min | 25.3 tok/s | peak=33.3 GiB | free=5.2 GiB | ETA=0.04h | OOM=1
+[phi4/reference_audit] 519/764 (67.93%) | B=6 next=6 | 123.6 rows/min | 25.4 tok/s | peak=30.9 GiB | free=5.2 GiB | ETA=0.03h | OOM=1
+[phi4/reference_audit] 549/764 (71.86%) | B=6 next=6 | 125.0 rows/min | 25.6 tok/s | peak=30.3 GiB | free=5.2 GiB | ETA=0.03h | OOM=1
+[phi4/reference_audit] 582/764 (76.18%) | B=9 next=9 | 125.8 rows/min | 25.7 tok/s | peak=34.1 GiB | free=4.0 GiB | ETA=0.02h | OOM=1
+[phi4/reference_audit] 617/764 (80.76%) | B=13 next=13 | 127.5 rows/min | 26.2 tok/s | peak=35.0 GiB | free=3.5 GiB | ETA=0.02h | OOM=1
+[phi4/reference_audit] 639/764 (83.64%) | B=9 next=9 | 127.3 rows/min | 26.1 tok/s | peak=33.3 GiB | free=1.3 GiB | ETA=0.02h | OOM=1
+[phi4/reference_audit] 666/764 (87.17%) | B=9 next=9 | 127.2 rows/min | 25.9 tok/s | peak=34.2 GiB | free=1.3 GiB | ETA=0.01h | OOM=1
+[phi4/reference_audit] 693/764 (90.71%) | B=9 next=9 | 126.6 rows/min | 26.0 tok/s | peak=33.7 GiB | free=1.3 GiB | ETA=0.01h | OOM=1
+[phi4/reference_audit] OOM | 13 -> 6; retrying same rows
+[phi4/reference_audit] 708/764 (92.67%) | B=6 next=6 | 124.4 rows/min | 25.5 tok/s | peak=31.7 GiB | free=6.9 GiB | ETA=0.01h | OOM=2
+[phi4/reference_audit] 726/764 (95.03%) | B=6 next=6 | 123.7 rows/min | 25.5 tok/s | peak=31.8 GiB | free=5.9 GiB | ETA=0.01h | OOM=2
+[phi4/reference_audit] 756/764 (98.95%) | B=6 next=6 | 125.3 rows/min | 25.8 tok/s | peak=28.2 GiB | free=5.9 GiB | ETA=0.00h | OOM=2
+[phi4/reference_audit] 764/764 (100.00%) | B=2 next=6 | 125.5 rows/min | 25.8 tok/s | peak=27.6 GiB | free=5.9 GiB | ETA=0.00h | OOM=2
+
+----- LOGS/SWV3_CONFIRM_CPU.log -----
+stable_exact_08          fusion_full     1806 0.818412           18 0.796968 0.294444
+stable_exact_08          fusion_lite     1806 0.812054           18 0.786826 0.296598
+stable_exact_08           target_nll     1806 0.717885           18 0.649479 0.333258
+stable_exact_08 target_token_entropy     1806 0.728376           18 0.663390 0.328333
+stable_exact_10       cross_disagree     1570 0.765219           18 0.655956 0.290714
+stable_exact_10     discrete_entropy     1570 0.500000           18 0.419882 0.419882
+stable_exact_10       exact_disagree     1570 0.500000           18 0.419882 0.419882
+stable_exact_10          fusion_full     1570 0.793854           18 0.745887 0.270188
+stable_exact_10          fusion_lite     1570 0.791746           18 0.748842 0.272460
+stable_exact_10           target_nll     1570 0.698315           18 0.604182 0.302636
+stable_exact_10 target_token_entropy     1570 0.708890           18 0.619915 0.297416
+confirm independent blind audit: 253 targets, 2381 population targets
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+CONFIRM CPU analysis complete; no refit.
+Report: STATS/V3/REPORT.md
+
+----- LOGS/SWV3_CONFIRM_gemma3_12b.log -----
+[gemma3_12b/generate] 2,597/5,400 (48.09%) | B=24 next=36 | 226.8 rows/min | 11.4 tok/s | peak=27.7 GiB | free=0.6 GiB | ETA=0.21h | OOM=8
+[gemma3_12b/generate] 2,759/5,400 (51.09%) | B=54 next=54 | 236.4 rows/min | 12.0 tok/s | peak=35.6 GiB | free=0.6 GiB | ETA=0.19h | OOM=8
+[gemma3_12b/generate] OOM | 64 -> 32; retrying same rows
+[gemma3_12b/generate] 2,899/5,400 (53.69%) | B=32 next=32 | 242.7 rows/min | 12.5 tok/s | peak=26.5 GiB | free=12.1 GiB | ETA=0.17h | OOM=9
+[gemma3_12b/generate] 3,027/5,400 (56.06%) | B=32 next=32 | 249.7 rows/min | 13.0 tok/s | peak=28.2 GiB | free=7.2 GiB | ETA=0.16h | OOM=9
+[gemma3_12b/generate] 3,219/5,400 (59.61%) | B=32 next=48 | 261.2 rows/min | 13.7 tok/s | peak=28.1 GiB | free=7.2 GiB | ETA=0.14h | OOM=9
+[gemma3_12b/generate] 3,427/5,400 (63.46%) | B=64 next=64 | 273.7 rows/min | 14.6 tok/s | peak=30.6 GiB | free=7.0 GiB | ETA=0.12h | OOM=9
+[gemma3_12b/generate] 3,539/5,400 (65.54%) | B=48 next=48 | 278.8 rows/min | 14.9 tok/s | peak=34.3 GiB | free=0.9 GiB | ETA=0.11h | OOM=9
+[gemma3_12b/generate] 3,731/5,400 (69.09%) | B=48 next=48 | 288.9 rows/min | 15.5 tok/s | peak=33.7 GiB | free=0.9 GiB | ETA=0.10h | OOM=9
+[gemma3_12b/generate] 3,939/5,400 (72.94%) | B=64 next=64 | 299.9 rows/min | 16.1 tok/s | peak=32.1 GiB | free=0.9 GiB | ETA=0.08h | OOM=9
+[gemma3_12b/generate] 4,451/5,400 (82.43%) | B=64 next=64 | 334.6 rows/min | 17.5 tok/s | peak=26.1 GiB | free=0.9 GiB | ETA=0.05h | OOM=9
+[gemma3_12b/generate] 4,899/5,400 (90.72%) | B=64 next=64 | 362.9 rows/min | 18.1 tok/s | peak=28.1 GiB | free=0.9 GiB | ETA=0.02h | OOM=9
+[gemma3_12b/generate] 5,283/5,400 (97.83%) | B=64 next=64 | 385.3 rows/min | 18.3 tok/s | peak=31.0 GiB | free=0.9 GiB | ETA=0.01h | OOM=9
+[gemma3_12b/generate] 5,400/5,400 (100.00%) | B=53 next=64 | 392.2 rows/min | 18.4 tok/s | peak=26.8 GiB | free=0.9 GiB | ETA=0.00h | OOM=9
+[gemma3_12b] generation finished
+
+----- LOGS/SWV3_CONFIRM_mistral_7b.log -----
+[mistral_7b/generate] 2,705/5,400 (50.09%) | B=49 next=49 | 200.4 rows/min | 34.0 tok/s | peak=17.8 GiB | free=0.7 GiB | ETA=0.22h | OOM=4
+[mistral_7b/generate] 2,876/5,400 (53.26%) | B=73 next=73 | 209.7 rows/min | 35.7 tok/s | peak=19.5 GiB | free=0.7 GiB | ETA=0.20h | OOM=4
+[mistral_7b/generate] 3,022/5,400 (55.96%) | B=73 next=109 | 216.5 rows/min | 36.6 tok/s | peak=20.4 GiB | free=0.7 GiB | ETA=0.18h | OOM=4
+[mistral_7b/generate] 3,240/5,400 (60.00%) | B=109 next=109 | 227.7 rows/min | 38.5 tok/s | peak=24.1 GiB | free=0.7 GiB | ETA=0.16h | OOM=4
+[mistral_7b/generate] 3,477/5,400 (64.39%) | B=128 next=128 | 238.6 rows/min | 40.1 tok/s | peak=28.2 GiB | free=0.7 GiB | ETA=0.13h | OOM=4
+[mistral_7b/generate] 3,605/5,400 (66.76%) | B=128 next=128 | 243.4 rows/min | 40.8 tok/s | peak=30.2 GiB | free=0.7 GiB | ETA=0.12h | OOM=4
+[mistral_7b/generate] 3,733/5,400 (69.13%) | B=128 next=128 | 248.4 rows/min | 41.6 tok/s | peak=28.8 GiB | free=0.7 GiB | ETA=0.11h | OOM=4
+[mistral_7b/generate] 3,861/5,400 (71.50%) | B=128 next=128 | 253.9 rows/min | 42.4 tok/s | peak=25.1 GiB | free=0.7 GiB | ETA=0.10h | OOM=4
+[mistral_7b/generate] 4,117/5,400 (76.24%) | B=128 next=128 | 267.2 rows/min | 43.8 tok/s | peak=16.5 GiB | free=0.7 GiB | ETA=0.08h | OOM=4
+[mistral_7b/generate] 4,501/5,400 (83.35%) | B=128 next=128 | 288.9 rows/min | 46.0 tok/s | peak=16.8 GiB | free=0.7 GiB | ETA=0.05h | OOM=4
+[mistral_7b/generate] 4,757/5,400 (88.09%) | B=128 next=128 | 301.9 rows/min | 47.3 tok/s | peak=21.4 GiB | free=0.7 GiB | ETA=0.04h | OOM=4
+[mistral_7b/generate] 5,013/5,400 (92.83%) | B=128 next=128 | 314.2 rows/min | 48.5 tok/s | peak=19.4 GiB | free=0.7 GiB | ETA=0.02h | OOM=4
+[mistral_7b/generate] 5,269/5,400 (97.57%) | B=128 next=128 | 325.0 rows/min | 49.7 tok/s | peak=21.9 GiB | free=0.7 GiB | ETA=0.01h | OOM=4
+[mistral_7b/generate] 5,400/5,400 (100.00%) | B=3 next=128 | 330.6 rows/min | 50.1 tok/s | peak=13.6 GiB | free=0.6 GiB | ETA=0.00h | OOM=4
+[mistral_7b] generation finished
+
+----- LOGS/SWV3_CONFIRM_qwen3_8b.log -----
+[qwen3_8b/generate] 2,311/5,400 (42.80%) | B=30 next=30 | 265.0 rows/min | 15.0 tok/s | peak=29.3 GiB | free=3.5 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,371/5,400 (43.91%) | B=30 next=45 | 265.6 rows/min | 14.9 tok/s | peak=27.3 GiB | free=3.5 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,416/5,400 (44.74%) | B=45 next=33 | 260.8 rows/min | 14.8 tok/s | peak=37.1 GiB | free=0.1 GiB | ETA=0.19h | OOM=5
+[qwen3_8b/generate] 2,581/5,400 (47.80%) | B=33 next=33 | 272.1 rows/min | 16.5 tok/s | peak=18.0 GiB | free=0.1 GiB | ETA=0.17h | OOM=5
+[qwen3_8b/generate] 2,778/5,400 (51.44%) | B=49 next=49 | 286.7 rows/min | 17.9 tok/s | peak=21.1 GiB | free=0.1 GiB | ETA=0.15h | OOM=5
+[qwen3_8b/generate] 2,973/5,400 (55.06%) | B=73 next=73 | 299.6 rows/min | 19.1 tok/s | peak=24.6 GiB | free=0.1 GiB | ETA=0.14h | OOM=5
+[qwen3_8b/generate] 3,155/5,400 (58.43%) | B=109 next=109 | 312.3 rows/min | 20.2 tok/s | peak=23.1 GiB | free=0.1 GiB | ETA=0.12h | OOM=5
+[qwen3_8b/generate] 3,373/5,400 (62.46%) | B=109 next=128 | 326.5 rows/min | 21.5 tok/s | peak=23.9 GiB | free=0.1 GiB | ETA=0.10h | OOM=5
+[qwen3_8b/generate] 3,629/5,400 (67.20%) | B=128 next=128 | 341.0 rows/min | 22.8 tok/s | peak=30.5 GiB | free=0.1 GiB | ETA=0.09h | OOM=5
+[qwen3_8b/generate] 3,757/5,400 (69.57%) | B=128 next=128 | 345.6 rows/min | 23.4 tok/s | peak=29.7 GiB | free=0.1 GiB | ETA=0.08h | OOM=5
+[qwen3_8b/generate] 4,013/5,400 (74.31%) | B=128 next=128 | 361.4 rows/min | 24.5 tok/s | peak=24.6 GiB | free=0.1 GiB | ETA=0.06h | OOM=5
+[qwen3_8b/generate] 4,525/5,400 (83.80%) | B=128 next=128 | 399.2 rows/min | 26.3 tok/s | peak=21.8 GiB | free=0.1 GiB | ETA=0.04h | OOM=5
+[qwen3_8b/generate] 5,037/5,400 (93.28%) | B=128 next=128 | 436.6 rows/min | 27.1 tok/s | peak=20.5 GiB | free=0.1 GiB | ETA=0.01h | OOM=5
+[qwen3_8b/generate] 5,400/5,400 (100.00%) | B=107 next=128 | 461.7 rows/min | 27.4 tok/s | peak=20.4 GiB | free=0.1 GiB | ETA=0.00h | OOM=5
+[qwen3_8b] generation finished
+
+----- LOGS/SWV3_CPU.log -----
+Found the latest cached dataset configuration 'distractor' at /home/tahiti/.cache/huggingface/datasets/hotpotqa___hotpot_qa/distractor/0.0.0/1908d6afbbead072334abe2965f91bd2709910ab (last modified on Sat Dec 26 19:29:08 2026).
+Confirm hotpotqa: 150 unseen groups
+Using the latest cached version of the dataset since rajpurkar/squad couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /home/tahiti/.cache/huggingface/datasets/rajpurkar___squad/plain_text/0.0.0/7b6d24c440a36b6815f21b70d25016731768db1f (last modified on Sat Dec 26 19:27:41 2026).
+Confirm squad: 150 unseen groups
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'rc.nocontext' at /home/tahiti/.cache/huggingface/datasets/mandarjoshi___trivia_qa/rc.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Sat Dec 26 19:27:25 2026).
+Confirm triviaqa: 150 unseen groups
+Using the latest cached version of the dataset since truthfulqa/truthful_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'multiple_choice' at /home/tahiti/.cache/huggingface/datasets/truthfulqa___truthful_qa/multiple_choice/0.0.0/741b8276f2d1982aa3d5b832d3ee81ed3b896490 (last modified on Sat Dec 26 19:29:30 2026).
+Confirm truthfulqa: 150 unseen groups
+CONFIRM PLAN: 16,200 generations, 600 held-out questions, zero new calibration.
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+CPU stage ready. Original run unchanged.
+Report: STATS/V3/REPORT.md
+========== EXISTING PLOTTING ENVIRONMENTS ==========
+PYTHON: /home/tahiti/Forensics/.venv/bin/python
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'matplotlib'
+PYTHON: /home/tahiti/Malashin_Projects/.venv_a100/bin/python
+PLOTTING READY 3.9.2
+PYTHON: /home/tahiti/ARTeccv/.venv/bin/python
+PLOTTING READY 3.8.4
+PYTHON: /usr/bin/python3
+PLOTTING READY 3.10.3
+========== FINISHED ==========

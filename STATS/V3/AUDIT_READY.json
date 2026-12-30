@@ -1,0 +1,9 @@
+{
+  "mock": false,
+  "judge_families": [
+    "phi4",
+    "olmo"
+  ],
+  "labels": 1528,
+  "interpretation": "Automatic reference-based adjudication only; not human validation; bounds reflect unresolved judgments, not statistical CI."
+}

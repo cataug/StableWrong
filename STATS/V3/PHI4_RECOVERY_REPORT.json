@@ -1,0 +1,290 @@
+{
+  "policy": "strict_first_line_v1",
+  "post_hoc_parser_recovery": true,
+  "original_status_preserved": true,
+  "gpu_used": false,
+  "backup": "BACKUPS/SWV3_PHI4_20261229_165900_373448",
+  "backup_db_sha256": "1f6b5f515121f0edb15e928229f145efb08c3c2ed3fa90a46dc635d84f51867d",
+  "total_labels": 1528,
+  "phi4_total": 764,
+  "recovery_candidates": 565,
+  "recovered": 560,
+  "unresolved_candidates": 5,
+  "remaining_invalid": 5,
+  "valid_phi4": 759,
+  "valid_phi4_fraction": 0.993455497382199,
+  "reasons": {
+    "exact_first_line": 560,
+    "first_line_not_label": 5
+  },
+  "before": [
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 169
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 60
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "INVALID",
+      "status": "length",
+      "n": 3
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "INVALID",
+      "status": "ok",
+      "n": 3
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "UNCERTAIN",
+      "status": "ok",
+      "n": 18
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 347
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 131
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "INVALID",
+      "status": "length",
+      "n": 6
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "INVALID",
+      "status": "ok",
+      "n": 3
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "UNCERTAIN",
+      "status": "ok",
+      "n": 24
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 63
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 1
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "INVALID",
+      "status": "length",
+      "n": 189
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 134
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 1
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "INVALID",
+      "status": "length",
+      "n": 376
+    }
+  ],
+  "after": [
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 169
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 60
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "INVALID",
+      "status": "length",
+      "n": 3
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "INVALID",
+      "status": "ok",
+      "n": 3
+    },
+    {
+      "judge": "olmo",
+      "tag": "confirm",
+      "label": "UNCERTAIN",
+      "status": "ok",
+      "n": 18
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 347
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 131
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "INVALID",
+      "status": "length",
+      "n": 6
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "INVALID",
+      "status": "ok",
+      "n": 3
+    },
+    {
+      "judge": "olmo",
+      "tag": "original",
+      "label": "UNCERTAIN",
+      "status": "ok",
+      "n": 24
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "CORRECT",
+      "status": "length",
+      "n": 103
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 63
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "INCORRECT",
+      "status": "length",
+      "n": 77
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 1
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "INVALID",
+      "status": "length",
+      "n": 4
+    },
+    {
+      "judge": "phi4",
+      "tag": "confirm",
+      "label": "UNCERTAIN",
+      "status": "length",
+      "n": 5
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "CORRECT",
+      "status": "length",
+      "n": 209
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "CORRECT",
+      "status": "ok",
+      "n": 134
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "INCORRECT",
+      "status": "length",
+      "n": 154
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "INCORRECT",
+      "status": "ok",
+      "n": 1
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "INVALID",
+      "status": "length",
+      "n": 1
+    },
+    {
+      "judge": "phi4",
+      "tag": "original",
+      "label": "UNCERTAIN",
+      "status": "length",
+      "n": 12
+    }
+  ]
+}

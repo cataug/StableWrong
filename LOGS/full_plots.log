@@ -1,0 +1,16 @@
+Loading predictions...
+<stdin>:8: DtypeWarning: Columns (9) have mixed types. Specify dtype option on import or set low_memory=False.
+Loading detection metrics...
+Loading stability quadrants...
+Building figures...
+PLOTS COMPLETED
+runs/full/report/figures/01_quadrants.pdf
+runs/full/report/figures/01_quadrants.png
+runs/full/report/figures/02_false_certainty.pdf
+runs/full/report/figures/02_false_certainty.png
+runs/full/report/figures/03_risk_coverage.pdf
+runs/full/report/figures/03_risk_coverage.png
+runs/full/report/figures/04_detection_macro_auroc.pdf
+runs/full/report/figures/04_detection_macro_auroc.png
+runs/full/report/figures/05_sampling_budget.pdf
+runs/full/report/figures/05_sampling_budget.png

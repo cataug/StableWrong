@@ -1,0 +1,53 @@
+========== PREFLIGHT ==========
+NumPy: 1.26.4
+Pandas: 2.2.3
+Scikit-learn: 1.5.2
+Matplotlib: 3.9.2
+Dependencies OK
+========== AUDIT SCHEMA ==========
+audit_id                                 object
+target_id                                object
+item_id                                  object
+group_id                                 object
+dataset                                  object
+model                                    object
+condition                                object
+stable                                   bool
+automatic_wrong                          int64
+population_n                             int64
+sample_n                                 int64
+weight                                   float64
+olmo                                     object
+phi4                                     object
+consensus                                object
+cohort                                   object
+========== RUN V4 ==========
+
+====================================================================================================
+17:03:16 | 00. INPUT INTEGRITY
+====================================================================================================
+17:03:16 | [INPUT] STATS/V3/CPU_READY.json
+17:03:16 | [INPUT] STATS/V3/CONFIRM_READY.json
+17:03:16 | [INPUT] STATS/V3/AUDIT_READY.json
+17:03:16 | [INPUT] STATS/V3/PHI4_RECOVERY_REPORT.json
+17:03:16 | [INPUT] STATS/V3/audit_judgments_joined_PRIVATE.csv
+17:03:16 | Frozen policy verified
+17:03:16 | Audit rows: 764
+17:03:16 | Audit columns: ['audit_id', 'target_id', 'item_id', 'group_id', 'dataset', 'model', 'condition', 'stable', 'automatic_wrong', 'population_n', 'sample_n', 'weight', 'olmo', 'phi4', 'consensus', 'cohort']
+
+====================================================================================================
+17:03:16 | 01. NORMALIZE AUDIT SCHEMA
+====================================================================================================
+17:03:16 | [SCHEMA] cohort <- cohort
+17:03:16 | [SCHEMA] audit_id <- audit_id
+17:03:16 | [SCHEMA] question_id <- group_id
+17:03:16 | [SCHEMA] model <- model
+17:03:16 | [SCHEMA] dataset <- dataset
+17:03:16 | [SCHEMA] condition <- condition
+17:03:16 | [SCHEMA] weight <- weight
+Traceback (most recent call last):
+  File "/home/tahiti/StableWrong/sw_final/publication_cpu_v4.py", line 288, in <module>
+    raise RuntimeError(
+RuntimeError: Required schema fields missing: ['stability']
+Do not substitute audit_id for question_id or invent sampling weights.
+Available columns: ['audit_id', 'target_id', 'item_id', 'group_id', 'dataset', 'model', 'condition', 'stable', 'automatic_wrong', 'population_n', 'sample_n', 'weight', 'olmo', 'phi4', 'consensus', 'cohort']

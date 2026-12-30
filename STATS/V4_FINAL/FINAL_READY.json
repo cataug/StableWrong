@@ -1,0 +1,15 @@
+{
+  "status": "READY",
+  "timestamp": "2026-12-30T08:12:53.122074",
+  "gpu_used": false,
+  "bootstrap_reps": 2000,
+  "audit_targets": 764,
+  "population_targets": 6663,
+  "v3_reproduction_passed": true,
+  "v3_source_unchanged": true,
+  "pdf_figures": 8,
+  "png_figures": 8,
+  "bootstrap_reportable_rows": 12,
+  "bootstrap_total_rows": 216,
+  "ipw_interpretation": "Exploratory sensitivity analysis"
+}

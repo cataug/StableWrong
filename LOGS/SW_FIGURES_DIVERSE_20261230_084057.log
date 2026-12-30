@@ -1,0 +1,120 @@
+08:40:58 | [INPUT] original_predictions.csv: 4,282 rows
+08:40:58 | [INPUT] confirm_predictions.csv: 2,381 rows
+08:40:58 | [INPUT] audit_verified_PRIVATE.csv: 764 rows
+08:40:58 | [INPUT] primary_original_reproduced.csv: 21 rows
+08:40:58 | [INPUT] primary_confirm_reproduced.csv: 21 rows
+08:40:58 | [INPUT] original_bootstrap_macro.csv: 36 rows
+08:40:58 | [INPUT] confirm_bootstrap_macro.csv: 36 rows
+08:40:58 | [INPUT] E24_detection_macro.csv: 252 rows
+08:40:58 | [INPUT] E24_judge_coverage.csv: 18 rows
+08:40:58 | [INPUT] E23_bootstrap_macro.csv: 216 rows
+08:40:58 | [INPUT] E25_resolution_by_stratum.csv: 83 rows
+08:40:58 | [INPUT] E25_score_selection_smd.csv: 14 rows
+08:40:58 | [INPUT] E26_ipw_detection_macro.csv: 252 rows
+08:40:58 | [INPUT] E26_ipw_diagnostics.csv: 6 rows
+08:40:58 | [INPUT] E27_judge_error_bounds.csv: 18 rows
+08:40:58 | Population=6663 | Audit=764
+08:40:59 | ==========================================================================================
+08:40:59 | STABLEWRONG — 28 DIVERSE PUBLICATION FIGURES
+08:40:59 | ==========================================================================================
+08:40:59 | PROGRESS 1/28
+08:40:59 | START F01
+08:41:00 | [FIGURE] F01_cross_cohort_dumbbell
+08:41:00 | PROGRESS 2/28
+08:41:00 | START F02
+08:41:01 | [FIGURE] F02_consistency_collapse_slope
+08:41:01 | PROGRESS 3/28
+08:41:01 | START F03
+08:41:03 | [FIGURE] F03_cellwise_gain_heatmap
+08:41:03 | PROGRESS 4/28
+08:41:03 | START F04
+08:41:04 | [FIGURE] F04_primary_effect_forest
+08:41:04 | PROGRESS 5/28
+08:41:04 | START F05
+08:41:05 | [FIGURE] F05_stability_error_bubbles
+08:41:05 | PROGRESS 6/28
+08:41:05 | START F06
+08:41:06 | [FIGURE] F06_conditional_risk_ecdf
+08:41:06 | PROGRESS 7/28
+08:41:06 | START F07
+08:41:07 | [FIGURE] F07_score_separation_violin
+08:41:07 | PROGRESS 8/28
+08:41:07 | START F08
+08:41:08 | [FIGURE] F08_token_error_hexbin
+08:41:08 | PROGRESS 9/28
+08:41:08 | START F09
+08:41:09 | [FIGURE] F09_risk_coverage
+08:41:09 | PROGRESS 10/28
+08:41:09 | START F10
+08:41:10 | [FIGURE] F10_precision_recall
+08:41:10 | PROGRESS 11/28
+08:41:10 | START F11
+08:41:10 | [FIGURE] F11_empirical_calibration
+08:41:10 | PROGRESS 12/28
+08:41:10 | START F12
+08:41:11 | [INPUT] original_cost_macro.csv: 15 rows
+08:41:11 | [INPUT] confirm_cost_macro.csv: 15 rows
+08:41:12 | [FIGURE] F12_token_cost_pareto
+08:41:12 | PROGRESS 13/28
+08:41:12 | START F13
+08:41:12 | [INPUT] paired_evidence_summary.csv: 6 rows
+08:41:12 | [FIGURE] F13_evidence_paired_slopes
+08:41:12 | PROGRESS 14/28
+08:41:12 | START F14
+08:41:13 | [FIGURE] F14_stability_correctness_mosaic
+08:41:13 | PROGRESS 15/28
+08:41:13 | START F15
+08:41:14 | [FIGURE] F15_judge_verdict_composition
+08:41:14 | PROGRESS 16/28
+08:41:14 | START F16
+08:41:14 | [FIGURE] F16_em_consensus_alluvial
+08:41:14 | PROGRESS 17/28
+08:41:14 | START F17
+08:41:15 | [FIGURE] F17_weighted_judge_confusion
+08:41:15 | PROGRESS 18/28
+08:41:15 | START F18
+08:41:16 | [FIGURE] F18_judge_effect_lollipop
+08:41:16 | PROGRESS 19/28
+08:41:16 | START F19
+08:41:17 | [FIGURE] F19_bootstrap_support_matrix
+08:41:17 | PROGRESS 20/28
+08:41:17 | START F20
+08:41:18 | [FIGURE] F20_outcome_dependent_resolution
+08:41:18 | PROGRESS 21/28
+08:41:18 | START F21
+08:41:19 | [FIGURE] F21_risk_dependent_coverage
+08:41:19 | PROGRESS 22/28
+08:41:19 | START F22
+08:41:19 | [FIGURE] F22_selection_effect_sizes
+08:41:19 | PROGRESS 23/28
+08:41:19 | START F23
+08:41:21 | [FIGURE] F23_ipw_paired_arrows
+08:41:21 | PROGRESS 24/28
+08:41:21 | START F24
+08:41:22 | [FIGURE] F24_ipw_weight_diagnostics
+08:41:22 | PROGRESS 25/28
+08:41:22 | START F25
+08:41:23 | [FIGURE] F25_partial_identification_bounds
+08:41:23 | PROGRESS 26/28
+08:41:23 | START F26
+08:41:24 | [FIGURE] F26_em_judge_identity_scatter
+08:41:24 | PROGRESS 27/28
+08:41:24 | START F27
+08:41:25 | [FIGURE] F27_agreement_error_profile
+08:41:25 | PROGRESS 28/28
+08:41:25 | START F28
+08:41:26 | [FIGURE] F28_detector_rank_bump
+08:41:26 | ==========================================================================================
+{
+  "expected_figures": 28,
+  "completed_figures": 28,
+  "failed": [],
+  "pdf": 28,
+  "png": 28,
+  "svg": 28,
+  "gpu_used": false,
+  "all_completed": true
+}
+08:41:26 | OUTPUT: /home/tahiti/StableWrong/FIGURES/FINAL_DIVERSE
+08:41:26 | GALLERY: /home/tahiti/StableWrong/FIGURES/FINAL_DIVERSE/FIGURE_ATLAS.html
+08:41:26 | ALL 28 FIGURES COMPLETED

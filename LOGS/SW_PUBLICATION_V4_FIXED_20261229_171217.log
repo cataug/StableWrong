@@ -1,0 +1,133 @@
+========== ENRICH AUDIT TABLE ==========
+
+================================================================================
+COHORT: original
+AUDIT: 511
+PREDICTIONS: 4282
+MATCHED: 511 / 511
+SCOPES: {'direct@0.7': 511}
+IDENTITY item_id: 0 mismatches
+IDENTITY group_id: 0 mismatches
+IDENTITY dataset: 0 mismatches
+IDENTITY model: 0 mismatches
+IDENTITY condition: 0 mismatches
+EM LABELS: VERIFIED
+SCORE fusion_lite               min=0.043971 max=0.999890
+SCORE fusion_full               min=0.052549 max=0.999918
+SCORE cross_disagree            min=0.000000 max=1.000000
+SCORE target_nll                min=0.000000 max=1.272763
+SCORE target_token_entropy      min=0.000000 max=2.429073
+SCORE exact_disagree            min=0.000000 max=1.000000
+STABILITY: VERIFIED
+STABLE >= 0.8: 288
+STABLE = 1.0: 235
+
+JUDGE DISTRIBUTION:
+consensus
+CORRECT       302
+INCORRECT     105
+UNRESOLVED    104
+Name: count, dtype: int64
+
+STABILITY x CONSENSUS:
+consensus  CORRECT  INCORRECT  UNRESOLVED
+stable                                   
+False          116         54          53
+True           186         51          51
+
+================================================================================
+COHORT: confirm
+AUDIT: 253
+PREDICTIONS: 2381
+MATCHED: 253 / 253
+SCOPES: {'direct@0.7': 253}
+IDENTITY item_id: 0 mismatches
+IDENTITY group_id: 0 mismatches
+IDENTITY dataset: 0 mismatches
+IDENTITY model: 0 mismatches
+IDENTITY condition: 0 mismatches
+EM LABELS: VERIFIED
+SCORE fusion_lite               min=0.036720 max=0.999997
+SCORE fusion_full               min=0.015736 max=0.999988
+SCORE cross_disagree            min=0.000000 max=1.000000
+SCORE target_nll                min=0.000000 max=1.135592
+SCORE target_token_entropy      min=0.000000 max=2.674867
+SCORE exact_disagree            min=0.000000 max=1.000000
+STABILITY: VERIFIED
+STABLE >= 0.8: 144
+STABLE = 1.0: 116
+
+JUDGE DISTRIBUTION:
+consensus
+CORRECT       141
+UNRESOLVED     63
+INCORRECT      49
+Name: count, dtype: int64
+
+STABILITY x CONSENSUS:
+consensus  CORRECT  INCORRECT  UNRESOLVED
+stable                                   
+False           57         24          28
+True            84         25          35
+
+================================================================================
+ENRICHMENT COMPLETE
+ROWS: 764
+COLUMNS: 38
+OUTPUT: STATS/V4/audit_enriched_PRIVATE.csv
+ORIGINAL V3 FILES UNCHANGED
+========== PATCH EXISTING V4 SCRIPT ==========
+PATCH APPLIED: sw_final/publication_cpu_v4.py
+BACKUP: sw_final/publication_cpu_v4.py.pre_enrichment.bak
+SYNTAX CHECK: OK
+========== RUN PUBLICATION V4 ==========
+
+====================================================================================================
+17:12:19 | 00. INPUT INTEGRITY
+====================================================================================================
+17:12:19 | [INPUT] STATS/V3/CPU_READY.json
+17:12:19 | [INPUT] STATS/V3/CONFIRM_READY.json
+17:12:19 | [INPUT] STATS/V3/AUDIT_READY.json
+17:12:19 | [INPUT] STATS/V3/PHI4_RECOVERY_REPORT.json
+17:12:19 | [INPUT] STATS/V3/audit_judgments_joined_PRIVATE.csv
+17:12:19 | Frozen policy verified
+[PATCH] Reading enriched audit: STATS/V4/audit_enriched_PRIVATE.csv
+17:12:19 | Audit rows: 764
+17:12:19 | Audit columns: ['audit_id', 'target_id', 'item_id', 'group_id', 'dataset', 'model', 'condition', 'stable', 'automatic_wrong', 'population_n', 'sample_n', 'weight', 'olmo', 'phi4', 'consensus', 'cohort', 'wrong', 'scope', 'exact_agreement', 'exact_disagree', 'modal_share', 'discrete_entropy', 'lexical_disagree', 'target_nll', 'target_token_entropy', 'cross_disagree', 'fusion_lite', 'fusion_full', 'f1', 'n_samples', 'greedy_tokens', 'sample_tokens', 'cross_tokens', 'stability', 'stable_exact_08', 'stable_exact_10', 'question_id', 'token_entropy']
+
+====================================================================================================
+17:12:19 | 01. NORMALIZE AUDIT SCHEMA
+====================================================================================================
+17:12:19 | [SCHEMA] cohort <- cohort
+17:12:19 | [SCHEMA] audit_id <- audit_id
+17:12:19 | [SCHEMA] question_id <- question_id
+17:12:19 | [SCHEMA] model <- model
+17:12:19 | [SCHEMA] dataset <- dataset
+17:12:19 | [SCHEMA] condition <- condition
+17:12:19 | [SCHEMA] stability <- stability
+17:12:19 | [SCHEMA] weight <- weight
+17:12:19 | [SCORE] fusion_lite <- fusion_lite
+17:12:19 | [SCORE] fusion_full <- fusion_full
+17:12:19 | [SCORE] cross_disagree <- cross_disagree
+17:12:19 | [SCORE] target_nll <- target_nll
+17:12:19 | [SCORE] target_token_entropy <- target_token_entropy
+17:12:19 | [SCORE] exact_disagree <- exact_disagree
+17:12:19 | [SCORE] discrete_entropy <- discrete_entropy
+17:12:19 | confirm: rows=253, clusters=204, cells=18, resolved=190, weight_sum=2381.000
+17:12:19 | original: rows=511, clusters=413, cells=18, resolved=407, weight_sum=4282.000
+
+====================================================================================================
+17:12:19 | E24. JUDGE-SPECIFIC ROBUSTNESS
+====================================================================================================
+17:12:26 | [TABLE] STATS/V4/E24_judge_coverage.csv: 18 rows
+17:12:26 | [TABLE] STATS/V4/E24_em_judge_agreement.csv: 18 rows
+17:12:26 | [TABLE] STATS/V4/E24_judge_error_bounds.csv: 18 rows
+17:12:26 | [TABLE] STATS/V4/E24_detection_cells.csv: 3,668 rows
+17:12:26 | [TABLE] STATS/V4/E24_detection_macro.csv: 252 rows
+17:12:26 | [TABLE] STATS/V4/E24_V3_reproduction_check.csv: 28 rows
+17:12:26 | V3 AUROC reproduction max delta: 0.10091897
+Traceback (most recent call last):
+  File "/home/tahiti/StableWrong/sw_final/publication_cpu_v4.py", line 753, in <module>
+    assert max_diff < 1e-5, (
+           ^^^^^^^^^^^^^^^
+AssertionError: V3 AUROC was not reproduced. Check score direction, cell IDs and common support.

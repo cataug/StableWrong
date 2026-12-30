@@ -1,0 +1,11 @@
+14:10:03 | [TABLE] audit_judgments_joined_PRIVATE.csv: 764 rows
+14:10:03 | [TABLE] audit_detection_resolved_cells.csv: 504 rows
+14:10:03 | [TABLE] audit_detection_resolved_macro.csv: 28 rows
+14:10:03 | [TABLE] audit_reliability.csv: 40 rows
+14:10:03 | [TABLE] audit_coverage.csv: 16 rows
+14:10:03 | [TABLE] audit_weighted_bounds.csv: 24 rows
+  cohort group    method  sample_n  resolved_n  population_weight  weighted_resolution  wrong_rate_lower  wrong_rate_upper  stable_wrong_rate_lower  stable_wrong_rate_upper  wrong_given_stable_lower  wrong_given_stable_upper  resolved_only_wrong_given_stable  weighted_em_disagreement_resolved
+original   all consensus       511         133             4282.0             0.297291          0.001197          0.703906                      0.0                 0.479887                       0.0                  0.634025                               0.0                           0.036037
+ confirm   all consensus       253          64             2381.0             0.290214          0.003885          0.713671                      0.0                 0.488975                       0.0                  0.644657                               0.0                           0.051375
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+Report: STATS/V3/REPORT.md

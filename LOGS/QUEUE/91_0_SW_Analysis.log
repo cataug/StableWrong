@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tahiti/StableWrong/stablewrong/cli.py", line 88, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/tahiti/StableWrong/stablewrong/cli.py", line 77, in main
+    analyze(c,cfg,run/"report",a.allow_partial)
+  File "/home/tahiti/StableWrong/stablewrong/analysis.py", line 233, in analyze
+    from .plots import make_plots
+  File "/home/tahiti/StableWrong/stablewrong/plots.py", line 4, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'

@@ -1,0 +1,7 @@
+Validation performed in the delivery workspace:
+- Python compilation: PASS
+- unittest: 5/5 PASS (adapters, parser, metrics and complete-link clustering, partial run/resume and semantic cache).
+- Full synthetic smoke: 1,080/1,080 answer-generation records, 144 verifier records, NLI and embedding mock cache, CSV analyses and PDF/PNG figures produced.
+- Subsequent analysis pass including matched metrics, cost summaries, threshold sensitivity: PASS. Transfer/calibration stages executed, but smoke did not supply enough calibration rows for nonempty results; held-out calibration separately unit-tested.
+- Real GPU and model/dataset access: NOT TESTED (no CUDA / Transformers / datasets installed in the delivery workspace).
+The synthetic pipeline is a functional test only, not a scientific experiment.

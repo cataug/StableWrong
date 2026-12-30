@@ -1,0 +1,31 @@
+{
+  "input_run": "/home/tahiti/StableWrong/runs/full",
+  "input_generations": 223200,
+  "mock": false,
+  "primary": "direct@0.7",
+  "test_targets": 4282,
+  "bootstrap_reps": 1000,
+  "seed": 42,
+  "features": [
+    "exact_disagree",
+    "discrete_entropy",
+    "target_nll",
+    "target_token_entropy",
+    "cross_disagree"
+  ],
+  "human_audit_complete": false,
+  "labels": "automatic EM proxies; human audit separate",
+  "status": "statistics_complete",
+  "selected_blocks": [
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22"
+  ]
+}

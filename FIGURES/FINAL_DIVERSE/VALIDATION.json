@@ -1,0 +1,10 @@
+{
+  "expected_figures": 28,
+  "completed_figures": 28,
+  "failed": [],
+  "pdf": 28,
+  "png": 28,
+  "svg": 28,
+  "gpu_used": false,
+  "all_completed": true
+}

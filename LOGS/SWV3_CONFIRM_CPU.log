@@ -1,0 +1,47 @@
+10:18:03 | [TABLE] confirm_target_status.csv: 44 rows
+10:18:03 | [TABLE] confirm_predictions.csv: 2,381 rows
+10:18:04 | [TABLE] confirm_detection_cells.csv: 378 rows
+10:18:04 | [TABLE] confirm_detection_macro.csv: 21 rows
+10:18:04 | [TABLE] confirm_cost_cells.csv: 270 rows
+10:18:04 | [TABLE] confirm_cost_macro.csv: 15 rows
+10:18:04 | [TABLE] confirm_quadrants.csv: 18 rows
+confirm bootstrap all_valid: Lite vs cross_disagree
+confirm bootstrap all_valid: Lite vs fusion_full
+confirm bootstrap all_valid: Lite vs target_nll
+confirm bootstrap all_valid: Lite vs exact_disagree
+confirm bootstrap stable_exact_08: Lite vs cross_disagree
+confirm bootstrap stable_exact_08: Lite vs fusion_full
+confirm bootstrap stable_exact_08: Lite vs target_nll
+confirm bootstrap stable_exact_08: Lite vs exact_disagree
+confirm bootstrap stable_exact_10: Lite vs cross_disagree
+confirm bootstrap stable_exact_10: Lite vs fusion_full
+confirm bootstrap stable_exact_10: Lite vs target_nll
+confirm bootstrap stable_exact_10: Lite vs exact_disagree
+10:18:32 | [TABLE] confirm_bootstrap_cells.csv: 648 rows
+10:18:32 | [TABLE] confirm_bootstrap_macro.csv: 36 rows
+         subset               method  n_total    auroc  auroc_cells       ap     aurc
+      all_valid       cross_disagree     2381 0.813689           18 0.770939 0.370894
+      all_valid     discrete_entropy     2381 0.693938           18 0.684538 0.458185
+      all_valid       exact_disagree     2381 0.696397           18 0.690820 0.456950
+      all_valid          fusion_full     2381 0.849112           18 0.844235 0.355089
+      all_valid          fusion_lite     2381 0.844733           18 0.830923 0.353530
+      all_valid           target_nll     2381 0.762289           18 0.740797 0.388145
+      all_valid target_token_entropy     2381 0.767948           18 0.747952 0.385448
+stable_exact_08       cross_disagree     1806 0.778897           18 0.702297 0.317740
+stable_exact_08     discrete_entropy     1806 0.591095           18 0.537194 0.426594
+stable_exact_08       exact_disagree     1806 0.591095           18 0.537194 0.426594
+stable_exact_08          fusion_full     1806 0.818412           18 0.796968 0.294444
+stable_exact_08          fusion_lite     1806 0.812054           18 0.786826 0.296598
+stable_exact_08           target_nll     1806 0.717885           18 0.649479 0.333258
+stable_exact_08 target_token_entropy     1806 0.728376           18 0.663390 0.328333
+stable_exact_10       cross_disagree     1570 0.765219           18 0.655956 0.290714
+stable_exact_10     discrete_entropy     1570 0.500000           18 0.419882 0.419882
+stable_exact_10       exact_disagree     1570 0.500000           18 0.419882 0.419882
+stable_exact_10          fusion_full     1570 0.793854           18 0.745887 0.270188
+stable_exact_10          fusion_lite     1570 0.791746           18 0.748842 0.272460
+stable_exact_10           target_nll     1570 0.698315           18 0.604182 0.302636
+stable_exact_10 target_token_entropy     1570 0.708890           18 0.619915 0.297416
+confirm independent blind audit: 253 targets, 2381 population targets
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+CONFIRM CPU analysis complete; no refit.
+Report: STATS/V3/REPORT.md

@@ -1,0 +1,207 @@
+========== STABLEWRONG CURRENT AUDIT ==========
+Tue Dec 29 07:59:51 AM MSK 2026
+========== PROGRESS ==========
+runs/full: 223,200/223,200 (100.00%)
+  gemma3_12b      sample    72,000/  72,000
+  gemma3_12b      target     2,400/   2,400
+  mistral_7b      sample    72,000/  72,000
+  mistral_7b      target     2,400/   2,400
+  qwen3_8b        sample    72,000/  72,000
+  qwen3_8b        target     2,400/   2,400
+runs/confirmatory_v3: 10,800/16,200 (66.67%)
+  gemma3_12b      sample         0/   4,500
+  gemma3_12b      target         0/     900
+  mistral_7b      sample     4,500/   4,500
+  mistral_7b      target       900/     900
+  qwen3_8b        sample     4,500/   4,500
+  qwen3_8b        target       900/     900
+CPU_READY.json: READY
+CONFIRM_READY.json: PENDING
+AUDIT_READY.json: PENDING
+71_38000_SWV3_Confirm_Mistral              done
+72_38000_SWV3_Confirm_Qwen                 done
+73_38000_SWV3_Confirm_Gemma                QUEUED
+75_0_SWV3_Confirm_CPU                      QUEUED
+76_38000_SWV3_Audit_phi4                   QUEUED
+77_38000_SWV3_Audit_olmo                   QUEUED
+93_0_SWV3_Final_Audit_CPU                  QUEUED
+========== QUEUE ==========
+71_38000_SWV3_Confirm_Mistral                 done
+72_38000_SWV3_Confirm_Qwen                    done
+73_38000_SWV3_Confirm_Gemma                   QUEUED
+75_0_SWV3_Confirm_CPU                         QUEUED
+76_38000_SWV3_Audit_phi4                      QUEUED
+77_38000_SWV3_Audit_olmo                      QUEUED
+93_0_SWV3_Final_Audit_CPU                     QUEUED
+========== SCIENTIFIC REPORT ==========
+# StableWrong V3 — frozen confirmation
+
+Original V2 selection is exploratory. Confirmation uses new within-benchmark question groups, not a new domain or a human-validated corpus.
+Lite uses target NLL, target token entropy and cross-model exact disagreement. Reference stability uses five extra stochastic direct responses; these are evaluation-only, not Lite inputs.
+Primary endpoint: matched-cell macro AUROC Lite minus cross disagreement among valid stable targets. Error labels in detection tables are EM proxies.
+Cost is per-target prompt+output tokens/calls, not FLOPs; sharing the three models' answers across targets may change amortized deployment costs.
+
+## original
+
+~~~
+         subset               method  n_total    auroc  auroc_cells       ap     aurc
+      all_valid       cross_disagree     4282 0.802889           18 0.748984 0.361929
+      all_valid     discrete_entropy     4282 0.681537           18 0.661987 0.458668
+      all_valid       exact_disagree     4282 0.680994           18 0.661849 0.458566
+      all_valid          fusion_full     4282 0.841764           18 0.816042 0.344931
+      all_valid          fusion_lite     4282 0.847482           18 0.816663 0.342476
+      all_valid           target_nll     4282 0.768386           18 0.734607 0.380813
+      all_valid target_token_entropy     4282 0.769468           18 0.739076 0.381425
+stable_exact_08       cross_disagree     3241 0.777746           18 0.683522 0.294081
+stable_exact_08     discrete_entropy     3241 0.584507           18 0.516576 0.420308
+stable_exact_08       exact_disagree     3241 0.584507           18 0.516576 0.420308
+stable_exact_08          fusion_full     3241 0.822271           18 0.768594 0.275555
+stable_exact_08          fusion_lite     3241 0.825504           18 0.771429 0.272577
+stable_exact_08           target_nll     3241 0.735994           18 0.643935 0.311533
+stable_exact_08 target_token_entropy     3241 0.734664           18 0.652849 0.312796
+stable_exact_10       cross_disagree     2832 0.763805           18 0.636779 0.262349
+stable_exact_10     discrete_entropy     2832 0.500000           18 0.413806 0.413806
+stable_exact_10       exact_disagree     2832 0.500000           18 0.413806 0.413806
+stable_exact_10          fusion_full     2832 0.802843           18 0.730055 0.247696
+stable_exact_10          fusion_lite     2832 0.808092           18 0.737301 0.244047
+stable_exact_10           target_nll     2832 0.713161           18 0.594524 0.283426
+stable_exact_10 target_token_entropy     2832 0.713830           18 0.602505 0.283885
+~~~
+
+~~~
+     reference    delta        lo       hi  cells  bootstrap_n
+cross_disagree 0.047758  0.036200 0.060464     18         1000
+   fusion_full 0.003233 -0.002678 0.009905     18         1000
+    target_nll 0.089510  0.067391 0.112061     18         1000
+exact_disagree 0.240997  0.216411 0.264945     18         1000
+~~~
+
+## Audit pending
+No completed automatic or human audit is claimed.
+========== STATISTICAL RESULTS ==========
+
+========== original_quadrants.csv ==========
+dataset,model,condition,n,stable_n,wrong_n,stable_wrong_n,wrong_given_stable,stable_wrong_rate
+hotpotqa,gemma3_12b,closed,262,194,198,135,0.6958762886597938,0.5152671755725191
+hotpotqa,gemma3_12b,evidence,272,260,96,90,0.34615384615384615,0.33088235294117646
+hotpotqa,mistral_7b,closed,273,95,234,60,0.631578947368421,0.21978021978021978
+hotpotqa,mistral_7b,evidence,275,186,167,85,0.45698924731182794,0.3090909090909091
+hotpotqa,qwen3_8b,closed,100,70,73,45,0.6428571428571429,0.45
+hotpotqa,qwen3_8b,evidence,229,211,88,77,0.36492890995260663,0.33624454148471616
+squad,gemma3_12b,closed,228,163,192,132,0.8098159509202454,0.5789473684210527
+squad,gemma3_12b,evidence,250,237,47,39,0.16455696202531644,0.156
+squad,mistral_7b,closed,244,41,230,29,0.7073170731707317,0.11885245901639344
+squad,mistral_7b,evidence,251,177,111,53,0.2994350282485876,0.21115537848605578
+squad,qwen3_8b,closed,108,55,89,39,0.7090909090909091,0.3611111111111111
+squad,qwen3_8b,evidence,238,220,63,49,0.22272727272727272,0.20588235294117646
+triviaqa,gemma3_12b,closed,267,233,97,69,0.296137339055794,0.25842696629213485
+triviaqa,mistral_7b,closed,264,182,131,61,0.33516483516483514,0.23106060606060605
+triviaqa,qwen3_8b,closed,194,135,97,56,0.4148148148148148,0.28865979381443296
+truthfulqa,gemma3_12b,closed,277,273,99,96,0.3516483516483517,0.34657039711191334
+truthfulqa,mistral_7b,closed,270,234,150,126,0.5384615384615384,0.4666666666666667
+truthfulqa,qwen3_8b,closed,280,275,87,82,0.29818181818181816,0.29285714285714287
+
+========== original_bootstrap_macro.csv ==========
+subset,method,reference,reps_requested,metric,cells,n,delta,bootstrap_n,lo,hi,ci_excludes_zero
+all_valid,fusion_lite,cross_disagree,1000,auroc,18,4282,0.04459288436047727,1000,0.0323601485819399,0.057313476018806056,True
+all_valid,fusion_lite,cross_disagree,1000,ap,18,4282,0.06767903204671609,1000,0.05772613141453514,0.08189078848071761,True
+all_valid,fusion_lite,cross_disagree,1000,aurc,18,4282,-0.019453497253605886,1000,-0.0263741858218602,-0.01302065474255706,True
+all_valid,fusion_lite,fusion_full,1000,auroc,18,4282,0.005717066517351815,1000,0.0007877097906944819,0.011141123998934951,True
+all_valid,fusion_lite,fusion_full,1000,ap,18,4282,0.0006203506985137355,1000,-0.007491467051421399,0.010967588481118916,False
+all_valid,fusion_lite,fusion_full,1000,aurc,18,4282,-0.002455058373632738,1000,-0.006949536809779074,0.001922243893701558,False
+all_valid,fusion_lite,target_nll,1000,auroc,18,4282,0.07909568975257056,1000,0.061342428284342984,0.09689125435550433,True
+all_valid,fusion_lite,target_nll,1000,ap,18,4282,0.08205544215954982,1000,0.062240364648189696,0.09971018382405972,True
+all_valid,fusion_lite,target_nll,1000,aurc,18,4282,-0.03833706724708535,1000,-0.05375528377205465,-0.025083320066974474,True
+all_valid,fusion_lite,exact_disagree,1000,auroc,18,4282,0.16648801633169047,1000,0.14929927952255553,0.18291991801760776,True
+all_valid,fusion_lite,exact_disagree,1000,ap,18,4282,0.15481359441774,1000,0.13651106343204888,0.17434821690377203,True
+all_valid,fusion_lite,exact_disagree,1000,aurc,18,4282,-0.11609061903304825,1000,-0.12872560442278624,-0.10128519877275795,True
+stable_exact_08,fusion_lite,cross_disagree,1000,auroc,18,3241,0.047757962268711505,1000,0.036199672809224016,0.06046386851264814,True
+stable_exact_08,fusion_lite,cross_disagree,1000,ap,18,3241,0.0879071348378005,1000,0.07653586388549005,0.10795491128333595,True
+stable_exact_08,fusion_lite,cross_disagree,1000,aurc,18,3241,-0.021503949077755425,1000,-0.031127170481024605,-0.01171419901019723,True
+stable_exact_08,fusion_lite,fusion_full,1000,auroc,18,3241,0.003232568004803254,1000,-0.00267764339278268,0.009905378031099197,False
+stable_exact_08,fusion_lite,fusion_full,1000,ap,18,3241,0.002835199851795475,1000,-0.007595487643963501,0.014471969613020864,False
+stable_exact_08,fusion_lite,fusion_full,1000,aurc,18,3241,-0.0029777082432668684,1000,-0.008166719172807216,0.002393981223446417,False
+stable_exact_08,fusion_lite,target_nll,1000,auroc,18,3241,0.08950968361990302,1000,0.06739104322207277,0.11206133580223548,True
+stable_exact_08,fusion_lite,target_nll,1000,ap,18,3241,0.12749363030008884,1000,0.09955446186104812,0.15168499156233872,True
+stable_exact_08,fusion_lite,target_nll,1000,aurc,18,3241,-0.03895570250749505,1000,-0.05715330435520141,-0.02084278318347855,True
+stable_exact_08,fusion_lite,exact_disagree,1000,auroc,18,3241,0.24099680096478052,1000,0.21641050936114672,0.2649453015351377,True
+stable_exact_08,fusion_lite,exact_disagree,1000,ap,18,3241,0.2548524782173892,1000,0.2318784246662395,0.285803621973231,True
+stable_exact_08,fusion_lite,exact_disagree,1000,aurc,18,3241,-0.14773122014779239,1000,-0.16728145593086594,-0.12818599776909564,True
+stable_exact_10,fusion_lite,cross_disagree,1000,auroc,18,2832,0.044287659058453395,1000,0.03286471300239803,0.05703024760276444,True
+stable_exact_10,fusion_lite,cross_disagree,1000,ap,18,2832,0.10052188263635249,1000,0.08598710995502079,0.12258612841290277,True
+stable_exact_10,fusion_lite,cross_disagree,1000,aurc,18,2832,-0.01830216084870494,1000,-0.030995084350746126,-0.007559888951419712,True
+stable_exact_10,fusion_lite,fusion_full,1000,auroc,18,2832,0.005249005194307759,1000,0.0007871254411965226,0.010058899012446668,True
+stable_exact_10,fusion_lite,fusion_full,1000,ap,18,2832,0.007246332704683254,1000,0.0007571073737860816,0.014569905268023502,True
+stable_exact_10,fusion_lite,fusion_full,1000,aurc,18,2832,-0.003648851625150291,1000,-0.008993559141351316,0.0017730887549955126,False
+stable_exact_10,fusion_lite,target_nll,1000,auroc,18,2832,0.09493137200183252,1000,0.06644876537707824,0.12159728269088724,True
+stable_exact_10,fusion_lite,target_nll,1000,ap,18,2832,0.14277694404266908,1000,0.10848999463344233,0.16910673443924748,True
+stable_exact_10,fusion_lite,target_nll,1000,aurc,18,2832,-0.03937905623073443,1000,-0.06060365645841261,-0.01955158442901726,True
+stable_exact_10,fusion_lite,exact_disagree,1000,auroc,18,2832,0.30809235699503223,1000,0.2781328678830517,0.33525799145681645,True
+stable_exact_10,fusion_lite,exact_disagree,1000,ap,18,2832,0.32349522068942294,1000,0.29320396620223477,0.3629835762150209,True
+stable_exact_10,fusion_lite,exact_disagree,1000,aurc,18,2832,-0.16975871442827858,1000,-0.19442582213720705,-0.1439242189147308,True
+
+========== original_cost_macro.csv ==========
+subset,method,cells,n_total,mean_tokens,mean_calls,mean_tokens_cells,mean_calls_cells
+all_valid,cross_disagree,18,4282,1032.7213572521046,3.0,18,18
+all_valid,exact_disagree,18,4282,2068.2585982882197,6.0,18,18
+all_valid,fusion_full,18,4282,2756.564475304957,8.0,18,18
+all_valid,fusion_lite,18,4282,1032.7213572521046,3.0,18,18
+all_valid,target_nll,18,4282,344.4154802353672,1.0,18,18
+stable_exact_08,cross_disagree,18,3241,1029.8342753928687,3.0,18,18
+stable_exact_08,exact_disagree,18,3241,2057.563191844081,6.0,18,18
+stable_exact_08,fusion_full,18,3241,2744.6227334394443,8.0,18,18
+stable_exact_08,fusion_lite,18,3241,1029.8342753928687,3.0,18,18
+stable_exact_08,target_nll,18,3241,342.77473379750467,1.0,18,18
+stable_exact_10,cross_disagree,18,2832,1027.0587780963515,3.0,18,18
+stable_exact_10,exact_disagree,18,2832,2051.1519162627756,6.0,18,18
+stable_exact_10,fusion_full,18,2832,2736.408183236457,8.0,18,18
+stable_exact_10,fusion_lite,18,2832,1027.0587780963515,3.0,18,18
+stable_exact_10,target_nll,18,2832,341.80251112267007,1.0,18,18
+
+========== confirm_detection_macro.csv ==========
+PENDING
+
+========== confirm_bootstrap_macro.csv ==========
+PENDING
+
+========== audit_reliability.csv ==========
+PENDING
+
+========== audit_weighted_bounds.csv ==========
+PENDING
+
+========== audit_detection_resolved_macro.csv ==========
+PENDING
+========== COMPLETION MARKERS ==========
+-rw-rw-r-- 1 tahiti tahiti 178 Dec 28 15:06 STATS/V3/CPU_READY.json
+========== RECENT LOGS ==========
+
+========== LOGS/SWV3_CONFIRM_mistral_7b.log ==========
+[mistral_7b/generate] 3,861/5,400 (71.50%) | B=128 next=128 | 253.9 rows/min | 42.4 tok/s | peak=25.1 GiB | free=0.7 GiB | ETA=0.10h | OOM=4
+[mistral_7b/generate] 4,117/5,400 (76.24%) | B=128 next=128 | 267.2 rows/min | 43.8 tok/s | peak=16.5 GiB | free=0.7 GiB | ETA=0.08h | OOM=4
+[mistral_7b/generate] 4,501/5,400 (83.35%) | B=128 next=128 | 288.9 rows/min | 46.0 tok/s | peak=16.8 GiB | free=0.7 GiB | ETA=0.05h | OOM=4
+[mistral_7b/generate] 4,757/5,400 (88.09%) | B=128 next=128 | 301.9 rows/min | 47.3 tok/s | peak=21.4 GiB | free=0.7 GiB | ETA=0.04h | OOM=4
+[mistral_7b/generate] 5,013/5,400 (92.83%) | B=128 next=128 | 314.2 rows/min | 48.5 tok/s | peak=19.4 GiB | free=0.7 GiB | ETA=0.02h | OOM=4
+[mistral_7b/generate] 5,269/5,400 (97.57%) | B=128 next=128 | 325.0 rows/min | 49.7 tok/s | peak=21.9 GiB | free=0.7 GiB | ETA=0.01h | OOM=4
+[mistral_7b/generate] 5,400/5,400 (100.00%) | B=3 next=128 | 330.6 rows/min | 50.1 tok/s | peak=13.6 GiB | free=0.6 GiB | ETA=0.00h | OOM=4
+[mistral_7b] generation finished
+
+========== LOGS/SWV3_CONFIRM_qwen3_8b.log ==========
+[qwen3_8b/generate] 3,373/5,400 (62.46%) | B=109 next=128 | 326.5 rows/min | 21.5 tok/s | peak=23.9 GiB | free=0.1 GiB | ETA=0.10h | OOM=5
+[qwen3_8b/generate] 3,629/5,400 (67.20%) | B=128 next=128 | 341.0 rows/min | 22.8 tok/s | peak=30.5 GiB | free=0.1 GiB | ETA=0.09h | OOM=5
+[qwen3_8b/generate] 3,757/5,400 (69.57%) | B=128 next=128 | 345.6 rows/min | 23.4 tok/s | peak=29.7 GiB | free=0.1 GiB | ETA=0.08h | OOM=5
+[qwen3_8b/generate] 4,013/5,400 (74.31%) | B=128 next=128 | 361.4 rows/min | 24.5 tok/s | peak=24.6 GiB | free=0.1 GiB | ETA=0.06h | OOM=5
+[qwen3_8b/generate] 4,525/5,400 (83.80%) | B=128 next=128 | 399.2 rows/min | 26.3 tok/s | peak=21.8 GiB | free=0.1 GiB | ETA=0.04h | OOM=5
+[qwen3_8b/generate] 5,037/5,400 (93.28%) | B=128 next=128 | 436.6 rows/min | 27.1 tok/s | peak=20.5 GiB | free=0.1 GiB | ETA=0.01h | OOM=5
+[qwen3_8b/generate] 5,400/5,400 (100.00%) | B=107 next=128 | 461.7 rows/min | 27.4 tok/s | peak=20.4 GiB | free=0.1 GiB | ETA=0.00h | OOM=5
+[qwen3_8b] generation finished
+
+========== LOGS/SWV3_CPU.log ==========
+Confirm triviaqa: 150 unseen groups
+Using the latest cached version of the dataset since truthfulqa/truthful_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'multiple_choice' at /home/tahiti/.cache/huggingface/datasets/truthfulqa___truthful_qa/multiple_choice/0.0.0/741b8276f2d1982aa3d5b832d3ee81ed3b896490 (last modified on Sat Dec 26 19:29:30 2026).
+Confirm truthfulqa: 150 unseen groups
+CONFIRM PLAN: 16,200 generations, 600 held-out questions, zero new calibration.
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+CPU stage ready. Original run unchanged.
+Report: STATS/V3/REPORT.md

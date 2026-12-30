@@ -1,0 +1,148 @@
+
+====================================================================================================
+08:12:26 | 00. INPUT INTEGRITY
+====================================================================================================
+08:12:26 | [INPUT] CPU_READY.json | 0.2 KB
+08:12:26 | [INPUT] CONFIRM_READY.json | 0.2 KB
+08:12:26 | [INPUT] AUDIT_READY.json | 0.2 KB
+08:12:26 | [INPUT] frozen_policy.json | 29.9 KB
+08:12:26 | [INPUT] audit_judgments_joined_PRIVATE.csv | 175.8 KB
+08:12:26 | [INPUT] audit_detection_resolved_cells.csv | 85.4 KB
+08:12:26 | [INPUT] audit_detection_resolved_macro.csv | 2.4 KB
+08:12:26 | [INPUT] original_predictions.csv | 2116.1 KB
+08:12:26 | [INPUT] confirm_predictions.csv | 945.7 KB
+08:12:26 | [INPUT] original_detection_macro.csv | 4.5 KB
+08:12:26 | [INPUT] confirm_detection_macro.csv | 4.5 KB
+08:12:26 | Frozen policy verified
+08:12:26 | Audit weights verified
+08:12:26 | Strict consensus verified
+
+====================================================================================================
+08:12:26 | 01. VERIFIED JOIN WITH FROZEN PREDICTIONS
+====================================================================================================
+08:12:27 | original: 511/511 matched | population=4282 | resolved=407 | weight sum=4282.000
+08:12:27 | confirm: 253/253 matched | population=2381 | resolved=190 | weight sum=2381.000
+08:12:27 | [TABLE] audit_verified_PRIVATE.csv: 764 rows
+08:12:27 | All identity and label checks passed
+
+====================================================================================================
+08:12:27 | 02. REPRODUCE V3 PRIMARY DETECTION
+====================================================================================================
+08:12:27 | [TABLE] primary_original_reproduced.csv: 21 rows
+08:12:27 | VALIDATION_primary_original / n_total: max delta=0
+08:12:27 | VALIDATION_primary_original / auroc: max delta=1.11022302463e-16
+08:12:27 | VALIDATION_primary_original / auroc_cells: max delta=0
+08:12:27 | VALIDATION_primary_original / ap: max delta=1.11022302463e-16
+08:12:27 | VALIDATION_primary_original / ap_cells: max delta=0
+08:12:27 | [TABLE] VALIDATION_primary_original.csv: 21 rows
+08:12:27 | VALIDATION_primary_original: PASS
+08:12:28 | [TABLE] primary_confirm_reproduced.csv: 21 rows
+08:12:28 | VALIDATION_primary_confirm / n_total: max delta=0
+08:12:28 | VALIDATION_primary_confirm / auroc: max delta=0
+08:12:28 | VALIDATION_primary_confirm / auroc_cells: max delta=0
+08:12:28 | VALIDATION_primary_confirm / ap: max delta=1.11022302463e-16
+08:12:28 | VALIDATION_primary_confirm / ap_cells: max delta=0
+08:12:28 | [TABLE] VALIDATION_primary_confirm.csv: 21 rows
+08:12:28 | VALIDATION_primary_confirm: PASS
+
+====================================================================================================
+08:12:28 | 03. EXACT V3 AUDIT REPRODUCTION
+====================================================================================================
+08:12:29 | [TABLE] E24_V3_cells_reproduced.csv: 504 rows
+08:12:29 | [TABLE] E24_V3_macro_reproduced.csv: 28 rows
+08:12:29 | VALIDATION_audit_cells / n: max delta=0
+08:12:29 | VALIDATION_audit_cells / population_resolved_weight: max delta=0
+08:12:29 | VALIDATION_audit_cells / auroc: max delta=1.11022302463e-16
+08:12:29 | VALIDATION_audit_cells / ap: max delta=1.11022302463e-16
+08:12:29 | [TABLE] VALIDATION_audit_cells.csv: 504 rows
+08:12:29 | VALIDATION_audit_cells: PASS
+08:12:29 | VALIDATION_audit_macro / n_total: max delta=0
+08:12:29 | VALIDATION_audit_macro / auroc: max delta=0
+08:12:29 | VALIDATION_audit_macro / auroc_cells: max delta=0
+08:12:29 | VALIDATION_audit_macro / ap: max delta=5.55111512313e-17
+08:12:29 | VALIDATION_audit_macro / ap_cells: max delta=0
+08:12:29 | [TABLE] VALIDATION_audit_macro.csv: 28 rows
+08:12:29 | VALIDATION_audit_macro: PASS
+08:12:29 | ALL V3 REPRODUCTION GATES PASSED
+
+====================================================================================================
+08:12:29 | E24. JUDGE-SPECIFIC ROBUSTNESS
+====================================================================================================
+08:12:32 | original: judge analysis complete
+08:12:35 | confirm: judge analysis complete
+08:12:35 | [TABLE] E24_detection_cells.csv: 4,536 rows
+08:12:35 | [TABLE] E24_detection_macro.csv: 252 rows
+08:12:35 | [TABLE] E24_judge_coverage.csv: 18 rows
+08:12:35 | [TABLE] E24_em_judge_agreement.csv: 18 rows
+08:12:35 | [TABLE] E27_judge_error_bounds.csv: 18 rows
+08:12:35 | [TABLE] E24_phi4_olmo_agreement.csv: 6 rows
+
+====================================================================================================
+08:12:35 | E23. WEIGHTED PAIRED CLUSTER BOOTSTRAP
+====================================================================================================
+08:12:36 | original | phi4       | all_valid        | eligible cells=16/18
+08:12:36 | original | phi4       | stable_exact_08  | eligible cells=16/18
+08:12:36 | original | phi4       | stable_exact_10  | eligible cells=15/18
+08:12:37 | original | olmo       | all_valid        | eligible cells=18/18
+08:12:37 | original | olmo       | stable_exact_08  | eligible cells=16/18
+08:12:37 | original | olmo       | stable_exact_10  | eligible cells=16/18
+08:12:38 | original | consensus  | all_valid        | eligible cells=15/18
+08:12:38 | original | consensus  | stable_exact_08  | eligible cells=14/18
+08:12:38 | original | consensus  | stable_exact_10  | eligible cells=13/18
+08:12:39 | confirm  | phi4       | all_valid        | eligible cells=17/18
+08:12:39 | confirm  | phi4       | stable_exact_08  | eligible cells=17/18
+08:12:39 | confirm  | phi4       | stable_exact_10  | eligible cells=14/18
+08:12:40 | confirm  | olmo       | all_valid        | eligible cells=16/18
+08:12:40 | confirm  | olmo       | stable_exact_08  | eligible cells=14/18
+08:12:40 | confirm  | olmo       | stable_exact_10  | eligible cells=12/18
+08:12:40 | confirm  | consensus  | all_valid        | eligible cells=13/18
+08:12:41 | confirm  | consensus  | stable_exact_08  | eligible cells=12/18
+08:12:41 | confirm  | consensus  | stable_exact_10  | eligible cells=8/18
+08:12:41 | [TABLE] E23_bootstrap_cells.csv: 3,144 rows
+08:12:41 | [TABLE] E23_bootstrap_macro.csv: 216 rows
+08:12:41 | [TABLE] E23_bootstrap_support.csv: 324 rows
+08:12:41 | Alternative-label bootstrap complete
+
+====================================================================================================
+08:12:41 | E25. CONSENSUS SELECTIVITY
+====================================================================================================
+08:12:41 | [TABLE] E25_resolution_by_stratum.csv: 83 rows
+08:12:41 | [TABLE] E25_score_selection_smd.csv: 14 rows
+
+====================================================================================================
+08:12:41 | E26. CROSS-FITTED IPW SENSITIVITY
+====================================================================================================
+08:12:44 | original: resolution OOF AUROC=0.7854
+08:12:46 | confirm: resolution OOF AUROC=0.8241
+08:12:46 | [TABLE] E26_ipw_diagnostics.csv: 6 rows
+08:12:46 | [TABLE] E26_ipw_detection_cells.csv: 4,536 rows
+08:12:46 | [TABLE] E26_ipw_detection_macro.csv: 252 rows
+
+====================================================================================================
+08:12:46 | E28. PUBLICATION FIGURES
+====================================================================================================
+08:12:47 | [FIGURE] F01_primary_stable_detection.pdf / png
+08:12:48 | [FIGURE] F02_stability_detection_collapse.pdf / png
+08:12:49 | [FIGURE] F03_judge_robustness_heatmaps.pdf / png
+08:12:50 | [FIGURE] F04_alternative_label_bootstrap.pdf / png
+08:12:51 | [FIGURE] F05_judge_resolution_coverage.pdf / png
+08:12:51 | [FIGURE] F06_stable_error_bounds.pdf / png
+08:12:52 | [FIGURE] F07_consensus_selectivity.pdf / png
+08:12:53 | [FIGURE] F08_ipw_sensitivity.pdf / png
+
+====================================================================================================
+08:12:53 | 09. FINAL REPORT
+====================================================================================================
+
+====================================================================================================
+08:12:53 | 10. FINAL VALIDATION
+====================================================================================================
+
+====================================================================================================
+08:12:53 | STABLEWRONG V4 FINAL COMPLETED
+====================================================================================================
+08:12:53 | Tables: 23
+08:12:53 | Figures: 8 PDF + 8 PNG
+08:12:53 | Report: /home/tahiti/StableWrong/STATS/V4_FINAL/REPORT.md
+08:12:53 | READY: /home/tahiti/StableWrong/STATS/V4_FINAL/FINAL_READY.json
+08:12:53 | All V3 source files unchanged

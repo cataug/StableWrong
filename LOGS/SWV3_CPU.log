@@ -1,0 +1,60 @@
+15:05:25 | INPUT | 223,200/223,200 generations | 4,282 primary test targets | mock=False
+15:05:25 | [TABLE] original_predictions.csv: 4,282 rows
+15:05:26 | [TABLE] original_detection_cells.csv: 378 rows
+15:05:26 | [TABLE] original_detection_macro.csv: 21 rows
+15:05:26 | [TABLE] original_cost_cells.csv: 270 rows
+15:05:26 | [TABLE] original_cost_macro.csv: 15 rows
+15:05:26 | [TABLE] original_quadrants.csv: 18 rows
+original bootstrap all_valid: Lite vs cross_disagree
+original bootstrap all_valid: Lite vs fusion_full
+original bootstrap all_valid: Lite vs target_nll
+original bootstrap all_valid: Lite vs exact_disagree
+original bootstrap stable_exact_08: Lite vs cross_disagree
+original bootstrap stable_exact_08: Lite vs fusion_full
+original bootstrap stable_exact_08: Lite vs target_nll
+original bootstrap stable_exact_08: Lite vs exact_disagree
+original bootstrap stable_exact_10: Lite vs cross_disagree
+original bootstrap stable_exact_10: Lite vs fusion_full
+original bootstrap stable_exact_10: Lite vs target_nll
+original bootstrap stable_exact_10: Lite vs exact_disagree
+15:05:56 | [TABLE] original_bootstrap_cells.csv: 648 rows
+15:05:56 | [TABLE] original_bootstrap_macro.csv: 36 rows
+         subset               method  n_total    auroc  auroc_cells       ap     aurc
+      all_valid       cross_disagree     4282 0.802889           18 0.748984 0.361929
+      all_valid     discrete_entropy     4282 0.681537           18 0.661987 0.458668
+      all_valid       exact_disagree     4282 0.680994           18 0.661849 0.458566
+      all_valid          fusion_full     4282 0.841764           18 0.816042 0.344931
+      all_valid          fusion_lite     4282 0.847482           18 0.816663 0.342476
+      all_valid           target_nll     4282 0.768386           18 0.734607 0.380813
+      all_valid target_token_entropy     4282 0.769468           18 0.739076 0.381425
+stable_exact_08       cross_disagree     3241 0.777746           18 0.683522 0.294081
+stable_exact_08     discrete_entropy     3241 0.584507           18 0.516576 0.420308
+stable_exact_08       exact_disagree     3241 0.584507           18 0.516576 0.420308
+stable_exact_08          fusion_full     3241 0.822271           18 0.768594 0.275555
+stable_exact_08          fusion_lite     3241 0.825504           18 0.771429 0.272577
+stable_exact_08           target_nll     3241 0.735994           18 0.643935 0.311533
+stable_exact_08 target_token_entropy     3241 0.734664           18 0.652849 0.312796
+stable_exact_10       cross_disagree     2832 0.763805           18 0.636779 0.262349
+stable_exact_10     discrete_entropy     2832 0.500000           18 0.413806 0.413806
+stable_exact_10       exact_disagree     2832 0.500000           18 0.413806 0.413806
+stable_exact_10          fusion_full     2832 0.802843           18 0.730055 0.247696
+stable_exact_10          fusion_lite     2832 0.808092           18 0.737301 0.244047
+stable_exact_10           target_nll     2832 0.713161           18 0.594524 0.283426
+stable_exact_10 target_token_entropy     2832 0.713830           18 0.602505 0.283885
+original independent blind audit: 511 targets, 4282 population targets
+Using the latest cached version of the dataset since hotpotqa/hotpot_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'distractor' at /home/tahiti/.cache/huggingface/datasets/hotpotqa___hotpot_qa/distractor/0.0.0/1908d6afbbead072334abe2965f91bd2709910ab (last modified on Sat Dec 26 19:29:08 2026).
+Confirm hotpotqa: 150 unseen groups
+Using the latest cached version of the dataset since rajpurkar/squad couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /home/tahiti/.cache/huggingface/datasets/rajpurkar___squad/plain_text/0.0.0/7b6d24c440a36b6815f21b70d25016731768db1f (last modified on Sat Dec 26 19:27:41 2026).
+Confirm squad: 150 unseen groups
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'rc.nocontext' at /home/tahiti/.cache/huggingface/datasets/mandarjoshi___trivia_qa/rc.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Sat Dec 26 19:27:25 2026).
+Confirm triviaqa: 150 unseen groups
+Using the latest cached version of the dataset since truthfulqa/truthful_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'multiple_choice' at /home/tahiti/.cache/huggingface/datasets/truthfulqa___truthful_qa/multiple_choice/0.0.0/741b8276f2d1982aa3d5b832d3ee81ed3b896490 (last modified on Sat Dec 26 19:29:30 2026).
+Confirm truthfulqa: 150 unseen groups
+CONFIRM PLAN: 16,200 generations, 600 held-out questions, zero new calibration.
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+CPU stage ready. Original run unchanged.
+Report: STATS/V3/REPORT.md

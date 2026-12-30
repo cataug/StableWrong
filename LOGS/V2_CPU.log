@@ -1,0 +1,62 @@
+09:09:20 | INPUT | 223,200/223,200 generations | 4,282 primary test targets | mock=False
+09:09:20 | E13 | stable-only and matched-cohort detection
+09:09:23 | [TABLE] E13_detection_by_stability.csv: 2,340 rows
+09:09:23 | [TABLE] E13_detection_macro.csv: 130 rows
+09:09:23 | [TABLE] E13_quadrants.csv: 108 rows
+09:09:23 | [TABLE] E13_quadrants_global.csv: 6 rows
+09:09:23 | E14 | matched cluster-bootstrap vs strongest baselines
+09:09:25 | E14 1/20 | all_valid vs cross_disagree
+09:09:28 | E14 2/20 | all_valid vs cross_nli_disagree
+09:09:30 | E14 3/20 | all_valid vs target_nll
+09:09:33 | E14 4/20 | all_valid vs target_token_entropy
+09:09:36 | E14 5/20 | all_valid vs exact_disagree
+09:09:38 | E14 6/20 | stable_exact_08 vs cross_disagree
+09:09:41 | E14 7/20 | stable_exact_08 vs cross_nli_disagree
+09:09:43 | E14 8/20 | stable_exact_08 vs target_nll
+09:09:46 | E14 9/20 | stable_exact_08 vs target_token_entropy
+09:09:48 | E14 10/20 | stable_exact_08 vs exact_disagree
+09:09:50 | E14 11/20 | stable_exact_10 vs cross_disagree
+09:09:53 | E14 12/20 | stable_exact_10 vs cross_nli_disagree
+09:09:55 | E14 13/20 | stable_exact_10 vs target_nll
+09:09:58 | E14 14/20 | stable_exact_10 vs target_token_entropy
+09:10:00 | E14 15/20 | stable_exact_10 vs exact_disagree
+09:10:03 | E14 16/20 | stable_nli_08 vs cross_disagree
+09:10:05 | E14 17/20 | stable_nli_08 vs cross_nli_disagree
+09:10:08 | E14 18/20 | stable_nli_08 vs target_nll
+09:10:10 | E14 19/20 | stable_nli_08 vs target_token_entropy
+09:10:13 | E14 20/20 | stable_nli_08 vs exact_disagree
+09:10:13 | [TABLE] E14_bootstrap_cells.csv: 1,080 rows
+09:10:13 | [TABLE] E14_bootstrap_macro.csv: 60 rows
+09:10:13 | E15 | EM-label sensitivity and blinded human audit
+09:10:13 | [TABLE] E15_label_sensitivity.csv: 54 rows
+09:10:13 | [TABLE] E15_audit_blind.csv: 511 rows
+09:10:13 | [TABLE] E15_audit_key_PRIVATE.csv: 511 rows
+09:10:13 | E15 HUMAN AUDIT NOT YET ADJUDICATED. Complete annotator_1/2 or adjudicated with correct, incorrect, uncertain.
+09:10:13 | E16 | component ablation, same complete-case cohorts
+09:10:17 | [TABLE] E16_ablation_cells.csv: 810 rows
+09:10:17 | [TABLE] E16_ablation_macro.csv: 45 rows
+09:10:17 | E17 | leave-one-dataset-out, Fusion Cross included
+09:10:19 | [TABLE] E17_transfer_cells.csv: 360 rows
+09:10:19 | [TABLE] E17_transfer_macro.csv: 20 rows
+09:10:19 | E18 | matched inference budgets and token/call proxy
+09:10:22 | [TABLE] E18_budget_cells.csv: 432 rows
+09:10:22 | [TABLE] E18_budget_macro.csv: 24 rows
+09:10:22 | E18 costs count prompt + output tokens and LLM calls, not elapsed time or FLOPs
+09:10:22 | E18b | calibration-selected policies at common token budgets
+09:10:27 | [TABLE] E18_budget_policy_cells.csv: 216 rows
+09:10:27 | [TABLE] E18_budget_policy_macro.csv: 12 rows
+09:10:27 | E18b budget is average-token envelope on calibration; realized test cost and violations reported separately
+09:10:27 | E19 | prompt/temperature sensitivity on matched valid target IDs
+09:10:28 | [TABLE] E19_scope_metrics.csv: 648 rows
+09:10:28 | [TABLE] E19_scope_macro.csv: 36 rows
+09:10:28 | [TABLE] E19_scope_stability.csv: 108 rows
+09:10:28 | E20 | full denominators, refusal/format/length and coverage
+09:10:30 | [TABLE] E20_status_coverage.csv: 72 rows
+09:10:30 | [TABLE] E20_sample_status_scope.csv: 302 rows
+09:10:30 | E21 | cross-family shared-error mechanisms
+09:10:31 | [TABLE] E21_shared_error_items.csv: 1,119 rows
+09:10:31 | [TABLE] E21_shared_error_summary.csv: 24 rows
+09:10:31 | E22 | paired evidence transitions + clustered bootstrap
+09:10:32 | [TABLE] E22_evidence_paired.csv: 7 rows
+09:10:32 | REPORT: /home/tahiti/StableWrong/STATS/V2/REPORT.md
+09:10:32 | STABLEWRONG V2 COMPLETE

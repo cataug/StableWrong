@@ -1,0 +1,436 @@
+========== PHASE 1: RECOVER PHI4 ==========
+
+====================================================================================================
+01. BACKUP ORIGINAL AUDIT
+====================================================================================================
+BACKUP: BACKUPS/SWV3_PHI4_20261229_165900_373448
+DATABASE SHA256: 1f6b5f515121f0edb15e928229f145efb08c3c2ed3fa90a46dc635d84f51867d
+
+====================================================================================================
+02. ORIGINAL LABEL DISTRIBUTION
+====================================================================================================
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'CORRECT', 'status': 'ok', 'n': 169}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'INCORRECT', 'status': 'ok', 'n': 60}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'INVALID', 'status': 'length', 'n': 3}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'INVALID', 'status': 'ok', 'n': 3}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'UNCERTAIN', 'status': 'ok', 'n': 18}
+{'judge': 'olmo', 'tag': 'original', 'label': 'CORRECT', 'status': 'ok', 'n': 347}
+{'judge': 'olmo', 'tag': 'original', 'label': 'INCORRECT', 'status': 'ok', 'n': 131}
+{'judge': 'olmo', 'tag': 'original', 'label': 'INVALID', 'status': 'length', 'n': 6}
+{'judge': 'olmo', 'tag': 'original', 'label': 'INVALID', 'status': 'ok', 'n': 3}
+{'judge': 'olmo', 'tag': 'original', 'label': 'UNCERTAIN', 'status': 'ok', 'n': 24}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'CORRECT', 'status': 'ok', 'n': 63}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'INCORRECT', 'status': 'ok', 'n': 1}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'INVALID', 'status': 'length', 'n': 189}
+{'judge': 'phi4', 'tag': 'original', 'label': 'CORRECT', 'status': 'ok', 'n': 134}
+{'judge': 'phi4', 'tag': 'original', 'label': 'INCORRECT', 'status': 'ok', 'n': 1}
+{'judge': 'phi4', 'tag': 'original', 'label': 'INVALID', 'status': 'length', 'n': 376}
+
+====================================================================================================
+03. STRICT CPU RECOVERY
+====================================================================================================
+RECOVERY CANDIDATES: 565
+[RECOVERY] 100/565 | recovered=99 | unresolved=1
+[RECOVERY] 200/565 | recovered=196 | unresolved=4
+[RECOVERY] 300/565 | recovered=296 | unresolved=4
+[RECOVERY] 400/565 | recovered=396 | unresolved=4
+[RECOVERY] 500/565 | recovered=495 | unresolved=5
+[RECOVERY] 565/565 | recovered=560 | unresolved=5
+
+RECOVERY REASONS: {'exact_first_line': 560, 'first_line_not_label': 5}
+('confirm', 'CORRECT') 103
+('confirm', 'INCORRECT') 77
+('confirm', 'UNCERTAIN') 5
+('original', 'CORRECT') 209
+('original', 'INCORRECT') 154
+('original', 'UNCERTAIN') 12
+
+====================================================================================================
+04. RECOVERY PROVENANCE
+====================================================================================================
+STATS/V3/phi4_recovered_PRIVATE.csv rows= 560
+STATS/V3/phi4_unresolved_PRIVATE.csv rows= 5
+
+====================================================================================================
+05. APPLY TRANSACTION
+====================================================================================================
+
+====================================================================================================
+06. RECOVERED LABEL DISTRIBUTION
+====================================================================================================
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'CORRECT', 'status': 'ok', 'n': 169}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'INCORRECT', 'status': 'ok', 'n': 60}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'INVALID', 'status': 'length', 'n': 3}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'INVALID', 'status': 'ok', 'n': 3}
+{'judge': 'olmo', 'tag': 'confirm', 'label': 'UNCERTAIN', 'status': 'ok', 'n': 18}
+{'judge': 'olmo', 'tag': 'original', 'label': 'CORRECT', 'status': 'ok', 'n': 347}
+{'judge': 'olmo', 'tag': 'original', 'label': 'INCORRECT', 'status': 'ok', 'n': 131}
+{'judge': 'olmo', 'tag': 'original', 'label': 'INVALID', 'status': 'length', 'n': 6}
+{'judge': 'olmo', 'tag': 'original', 'label': 'INVALID', 'status': 'ok', 'n': 3}
+{'judge': 'olmo', 'tag': 'original', 'label': 'UNCERTAIN', 'status': 'ok', 'n': 24}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'CORRECT', 'status': 'length', 'n': 103}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'CORRECT', 'status': 'ok', 'n': 63}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'INCORRECT', 'status': 'length', 'n': 77}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'INCORRECT', 'status': 'ok', 'n': 1}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'INVALID', 'status': 'length', 'n': 4}
+{'judge': 'phi4', 'tag': 'confirm', 'label': 'UNCERTAIN', 'status': 'length', 'n': 5}
+{'judge': 'phi4', 'tag': 'original', 'label': 'CORRECT', 'status': 'length', 'n': 209}
+{'judge': 'phi4', 'tag': 'original', 'label': 'CORRECT', 'status': 'ok', 'n': 134}
+{'judge': 'phi4', 'tag': 'original', 'label': 'INCORRECT', 'status': 'length', 'n': 154}
+{'judge': 'phi4', 'tag': 'original', 'label': 'INCORRECT', 'status': 'ok', 'n': 1}
+{'judge': 'phi4', 'tag': 'original', 'label': 'INVALID', 'status': 'length', 'n': 1}
+{'judge': 'phi4', 'tag': 'original', 'label': 'UNCERTAIN', 'status': 'length', 'n': 12}
+
+====================================================================================================
+07. RECOVERY SUMMARY
+====================================================================================================
+TOTAL PHI4: 764
+RECOVERED: 560
+REMAINING INVALID: 5
+VALID COVERAGE: 99.35%
+OLMO UNCHANGED: YES
+RAW OUTPUTS UNCHANGED: YES
+ORIGINAL GENERATION STATUS PRESERVED: YES
+REPORT: STATS/V3/PHI4_RECOVERY_REPORT.json
+BACKUP: BACKUPS/SWV3_PHI4_20261229_165900_373448
+CPU RECOVERY COMPLETE
+========== PHASE 2: RECOMPUTE AUDIT ==========
+16:59:03 | [TABLE] audit_judgments_joined_PRIVATE.csv: 764 rows
+16:59:03 | [TABLE] audit_detection_resolved_cells.csv: 504 rows
+16:59:03 | [TABLE] audit_detection_resolved_macro.csv: 28 rows
+16:59:03 | [TABLE] audit_reliability.csv: 40 rows
+16:59:03 | [TABLE] audit_coverage.csv: 16 rows
+16:59:03 | [TABLE] audit_weighted_bounds.csv: 24 rows
+  cohort group    method  sample_n  resolved_n  population_weight  weighted_resolution  wrong_rate_lower  wrong_rate_upper  stable_wrong_rate_lower  stable_wrong_rate_upper  wrong_given_stable_lower  wrong_given_stable_upper  resolved_only_wrong_given_stable  weighted_em_disagreement_resolved
+original   all consensus       511         407             4282.0             0.801174          0.192988          0.391815                 0.114199                 0.226559                  0.150879                  0.299329                          0.177182                           0.187284
+ confirm   all consensus       253         190             2381.0             0.752835          0.209996          0.457161                 0.118543                 0.283074                  0.156285                  0.373200                          0.199576                           0.146862
+Plotting optional: No module named 'matplotlib'; run plot from a plotting-enabled environment.
+Report: STATS/V3/REPORT.md
+========== PHASE 3: GENERATE FIGURES ==========
+Figures: FIGURES/V3
+Report: STATS/V3/REPORT.md
+========== PHASE 4: FINAL REPORT ==========
+# StableWrong V3 — frozen confirmation
+
+Original V2 selection is exploratory. Confirmation uses new within-benchmark question groups, not a new domain or a human-validated corpus.
+Lite uses target NLL, target token entropy and cross-model exact disagreement. Reference stability uses five extra stochastic direct responses; these are evaluation-only, not Lite inputs.
+Primary endpoint: matched-cell macro AUROC Lite minus cross disagreement among valid stable targets. Error labels in detection tables are EM proxies.
+Cost is per-target prompt+output tokens/calls, not FLOPs; sharing the three models' answers across targets may change amortized deployment costs.
+
+## original
+
+~~~
+         subset               method  n_total    auroc  auroc_cells       ap     aurc
+      all_valid       cross_disagree     4282 0.802889           18 0.748984 0.361929
+      all_valid     discrete_entropy     4282 0.681537           18 0.661987 0.458668
+      all_valid       exact_disagree     4282 0.680994           18 0.661849 0.458566
+      all_valid          fusion_full     4282 0.841764           18 0.816042 0.344931
+      all_valid          fusion_lite     4282 0.847482           18 0.816663 0.342476
+      all_valid           target_nll     4282 0.768386           18 0.734607 0.380813
+      all_valid target_token_entropy     4282 0.769468           18 0.739076 0.381425
+stable_exact_08       cross_disagree     3241 0.777746           18 0.683522 0.294081
+stable_exact_08     discrete_entropy     3241 0.584507           18 0.516576 0.420308
+stable_exact_08       exact_disagree     3241 0.584507           18 0.516576 0.420308
+stable_exact_08          fusion_full     3241 0.822271           18 0.768594 0.275555
+stable_exact_08          fusion_lite     3241 0.825504           18 0.771429 0.272577
+stable_exact_08           target_nll     3241 0.735994           18 0.643935 0.311533
+stable_exact_08 target_token_entropy     3241 0.734664           18 0.652849 0.312796
+stable_exact_10       cross_disagree     2832 0.763805           18 0.636779 0.262349
+stable_exact_10     discrete_entropy     2832 0.500000           18 0.413806 0.413806
+stable_exact_10       exact_disagree     2832 0.500000           18 0.413806 0.413806
+stable_exact_10          fusion_full     2832 0.802843           18 0.730055 0.247696
+stable_exact_10          fusion_lite     2832 0.808092           18 0.737301 0.244047
+stable_exact_10           target_nll     2832 0.713161           18 0.594524 0.283426
+stable_exact_10 target_token_entropy     2832 0.713830           18 0.602505 0.283885
+~~~
+
+~~~
+     reference    delta        lo       hi  cells  bootstrap_n
+cross_disagree 0.047758  0.036200 0.060464     18         1000
+   fusion_full 0.003233 -0.002678 0.009905     18         1000
+    target_nll 0.089510  0.067391 0.112061     18         1000
+exact_disagree 0.240997  0.216411 0.264945     18         1000
+~~~
+
+## confirm
+
+~~~
+         subset               method  n_total    auroc  auroc_cells       ap     aurc
+      all_valid       cross_disagree     2381 0.813689           18 0.770939 0.370894
+      all_valid     discrete_entropy     2381 0.693938           18 0.684538 0.458185
+      all_valid       exact_disagree     2381 0.696397           18 0.690820 0.456950
+      all_valid          fusion_full     2381 0.849112           18 0.844235 0.355089
+      all_valid          fusion_lite     2381 0.844733           18 0.830923 0.353530
+      all_valid           target_nll     2381 0.762289           18 0.740797 0.388145
+      all_valid target_token_entropy     2381 0.767948           18 0.747952 0.385448
+stable_exact_08       cross_disagree     1806 0.778897           18 0.702297 0.317740
+stable_exact_08     discrete_entropy     1806 0.591095           18 0.537194 0.426594
+stable_exact_08       exact_disagree     1806 0.591095           18 0.537194 0.426594
+stable_exact_08          fusion_full     1806 0.818412           18 0.796968 0.294444
+stable_exact_08          fusion_lite     1806 0.812054           18 0.786826 0.296598
+stable_exact_08           target_nll     1806 0.717885           18 0.649479 0.333258
+stable_exact_08 target_token_entropy     1806 0.728376           18 0.663390 0.328333
+stable_exact_10       cross_disagree     1570 0.765219           18 0.655956 0.290714
+stable_exact_10     discrete_entropy     1570 0.500000           18 0.419882 0.419882
+stable_exact_10       exact_disagree     1570 0.500000           18 0.419882 0.419882
+stable_exact_10          fusion_full     1570 0.793854           18 0.745887 0.270188
+stable_exact_10          fusion_lite     1570 0.791746           18 0.748842 0.272460
+stable_exact_10           target_nll     1570 0.698315           18 0.604182 0.302636
+stable_exact_10 target_token_entropy     1570 0.708890           18 0.619915 0.297416
+~~~
+
+~~~
+     reference     delta        lo       hi  cells  bootstrap_n
+cross_disagree  0.033158  0.018827 0.048271     18         1000
+   fusion_full -0.006358 -0.015506 0.002759     18          999
+    target_nll  0.094169  0.063591 0.124780     18          999
+exact_disagree  0.220959  0.185926 0.255871     18         1000
+~~~
+
+Primary endpoint: SUPPORTED. Secondary comparisons are descriptive; no equivalence claim.
+
+## Independent-family automatic judging
+Not human gold; reference-conditioned and potentially correlated errors. Unresolved bounds are not confidence intervals.
+~~~
+  cohort group    method  sample_n  resolved_n  population_weight  weighted_resolution  wrong_rate_lower  wrong_rate_upper  stable_wrong_rate_lower  stable_wrong_rate_upper  wrong_given_stable_lower  wrong_given_stable_upper  resolved_only_wrong_given_stable  weighted_em_disagreement_resolved
+original   all consensus       511         407             4282.0             0.801174          0.192988          0.391815                 0.114199                 0.226559                  0.150879                  0.299329                          0.177182                           0.187284
+ confirm   all consensus       253         190             2381.0             0.752835          0.209996          0.457161                 0.118543                 0.283074                  0.156285                  0.373200                          0.199576                           0.146862
+~~~
+========== PHASE 5: FINAL TABLES ==========
+
+====================================================================================================
+audit_coverage.csv
+====================================================================================================
+  cohort group judge   n  correct  incorrect  uncertain  invalid
+original   all  phi4 511      343        155         12        1
+original   all  olmo 511      347        131         24        9
+ confirm   all  phi4 253      166         78          5        4
+ confirm   all  olmo 253      169         60         18        6
+
+====================================================================================================
+audit_reliability.csv
+====================================================================================================
+  cohort group           pair  n_binary  raw_agreement  cohen_kappa_binary     n  cohen_kappa_3way  krippendorff_alpha_nominal  fleiss_kappa_complete  n_fleiss_complete
+original   all      EM / phi4     498.0       0.779116            0.568695   NaN               NaN                         NaN                    NaN                NaN
+original   all      EM / olmo     478.0       0.721757            0.460844   NaN               NaN                         NaN                    NaN                NaN
+original   all EM / consensus     407.0       0.793612            0.572479   NaN               NaN                         NaN                    NaN                NaN
+original   all    phi4 / olmo     469.0       0.820359            0.679419 501.0          0.605274                         NaN                    NaN                NaN
+original   all     all judges       NaN            NaN                 NaN 511.0               NaN                    0.604981               0.604586              501.0
+ confirm   all      EM / phi4     244.0       0.774590            0.563378   NaN               NaN                         NaN                    NaN                NaN
+ confirm   all      EM / olmo     229.0       0.711790            0.436465   NaN               NaN                         NaN                    NaN                NaN
+ confirm   all EM / consensus     190.0       0.805263            0.591801   NaN               NaN                         NaN                    NaN                NaN
+ confirm   all    phi4 / olmo     221.0       0.781893            0.661662 243.0          0.533674                         NaN                    NaN                NaN
+ confirm   all     all judges       NaN            NaN                 NaN 253.0               NaN                    0.532696               0.531732              243.0
+
+====================================================================================================
+audit_weighted_bounds.csv
+====================================================================================================
+  cohort group    method  sample_n  resolved_n  population_weight  weighted_resolution  wrong_rate_lower  wrong_rate_upper  stable_wrong_rate_lower  stable_wrong_rate_upper  wrong_given_stable_lower  wrong_given_stable_upper  resolved_only_wrong_given_stable  weighted_em_disagreement_resolved
+original   all      phi4       511         498             4282.0             0.971538          0.306778          0.335241                 0.171211                 0.191616                  0.226203                  0.253163                          0.232471                           0.195547
+original   all      olmo       511         478             4282.0             0.943805          0.228836          0.285030                 0.132415                 0.169576                  0.174946                  0.224044                          0.183979                           0.276020
+original   all consensus       511         407             4282.0             0.801174          0.192988          0.391815                 0.114199                 0.226559                  0.150879                  0.299329                          0.177182                           0.187284
+ confirm   all      phi4       253         244             2381.0             0.961991          0.331478          0.369488                 0.206741                 0.237295                  0.272564                  0.312846                          0.284004                           0.179655
+ confirm   all      olmo       253         229             2381.0             0.897207          0.249370          0.352163                 0.137232                 0.199706                  0.180925                  0.263289                          0.197164                           0.234172
+ confirm   all consensus       253         190             2381.0             0.752835          0.209996          0.457161                 0.118543                 0.283074                  0.156285                  0.373200                          0.199576                           0.146862
+
+====================================================================================================
+audit_detection_resolved_macro.csv
+====================================================================================================
+  cohort          subset               method  cells  n_total    auroc       ap  auroc_cells  ap_cells
+ confirm       all_valid       cross_disagree     18      190 0.775857 0.579342           13        13
+ confirm       all_valid     discrete_entropy     18      190 0.720683 0.595905           13        13
+ confirm       all_valid       exact_disagree     18      190 0.714028 0.536479           13        13
+ confirm       all_valid          fusion_full     18      190 0.842415 0.782841           13        13
+ confirm       all_valid          fusion_lite     18      190 0.822749 0.817874           13        13
+ confirm       all_valid           target_nll     18      190 0.702040 0.655501           13        13
+ confirm       all_valid target_token_entropy     18      190 0.720314 0.694139           13        13
+ confirm stable_exact_08       cross_disagree     18      109 0.731456 0.598463           12        12
+ confirm stable_exact_08     discrete_entropy     18      109 0.612646 0.467085           12        12
+ confirm stable_exact_08       exact_disagree     18      109 0.612646 0.467085           12        12
+ confirm stable_exact_08          fusion_full     18      109 0.812778 0.783046           12        12
+ confirm stable_exact_08          fusion_lite     18      109 0.772180 0.741380           12        12
+ confirm stable_exact_08           target_nll     18      109 0.658082 0.613801           12        12
+ confirm stable_exact_08 target_token_entropy     18      109 0.654367 0.633004           12        12
+original       all_valid       cross_disagree     18      407 0.777236 0.534663           15        15
+original       all_valid     discrete_entropy     18      407 0.672122 0.548825           15        15
+original       all_valid       exact_disagree     18      407 0.671471 0.535991           15        15
+original       all_valid          fusion_full     18      407 0.816977 0.692053           15        15
+original       all_valid          fusion_lite     18      407 0.841481 0.738736           15        15
+original       all_valid           target_nll     18      407 0.753369 0.631314           15        15
+original       all_valid target_token_entropy     18      407 0.776210 0.651739           15        15
+original stable_exact_08       cross_disagree     18      237 0.792195 0.557921           14        14
+original stable_exact_08     discrete_entropy     18      237 0.569474 0.362528           14        14
+original stable_exact_08       exact_disagree     18      237 0.569474 0.362528           14        14
+original stable_exact_08          fusion_full     18      237 0.792061 0.631856           14        14
+original stable_exact_08          fusion_lite     18      237 0.791587 0.631398           14        14
+original stable_exact_08           target_nll     18      237 0.693013 0.507504           14        14
+original stable_exact_08 target_token_entropy     18      237 0.710019 0.567569           14        14
+
+====================================================================================================
+confirm_detection_macro.csv
+====================================================================================================
+         subset               method  cells  n_total    auroc       ap     aurc  risk_50  risk_80  risk_90    brier      ece  error_rate  auroc_cells  ap_cells  aurc_cells  risk_50_cells  risk_80_cells  risk_90_cells  brier_cells  ece_cells  error_rate_cells
+      all_valid       cross_disagree     18     2381 0.813689 0.770939 0.370894 0.362663 0.478299 0.516286      NaN      NaN    0.545319           18        18          18             18             18             18            0          0                18
+      all_valid     discrete_entropy     18     2381 0.693938 0.684538 0.458185 0.446227 0.490947 0.511761      NaN      NaN    0.545319           18        18          18             18             18             18            0          0                18
+      all_valid       exact_disagree     18     2381 0.696397 0.690820 0.456950 0.445534 0.488324 0.511167      NaN      NaN    0.545319           18        18          18             18             18             18            0          0                18
+      all_valid          fusion_full     18     2381 0.849112 0.844235 0.355089 0.336349 0.466749 0.506215 0.125397 0.080744    0.545319           18        18          18             18             18             18           18         18                18
+      all_valid          fusion_lite     18     2381 0.844733 0.830923 0.353530 0.337293 0.469049 0.512004 0.126371 0.081909    0.545319           18        18          18             18             18             18           18         18                18
+      all_valid           target_nll     18     2381 0.762289 0.740797 0.388145 0.393067 0.489165 0.522748      NaN      NaN    0.545319           18        18          18             18             18             18            0          0                18
+      all_valid target_token_entropy     18     2381 0.767948 0.747952 0.385448 0.392593 0.487751 0.520029      NaN      NaN    0.545319           18        18          18             18             18             18            0          0                18
+stable_exact_08       cross_disagree     18     1806 0.778897 0.702297 0.317740 0.308245 0.392692 0.433073      NaN      NaN    0.465394           18        18          18             18             18             18            0          0                18
+stable_exact_08     discrete_entropy     18     1806 0.591095 0.537194 0.426594 0.419882 0.432709 0.445357      NaN      NaN    0.465394           18        18          18             18             18             18            0          0                18
+stable_exact_08       exact_disagree     18     1806 0.591095 0.537194 0.426594 0.419882 0.432709 0.445357      NaN      NaN    0.465394           18        18          18             18             18             18            0          0                18
+stable_exact_08          fusion_full     18     1806 0.818412 0.796968 0.294444 0.288930 0.375691 0.423427 0.147730 0.098919    0.465394           18        18          18             18             18             18           18         18                18
+stable_exact_08          fusion_lite     18     1806 0.812054 0.786826 0.296598 0.294633 0.374618 0.424475 0.148709 0.092939    0.465394           18        18          18             18             18             18           18         18                18
+stable_exact_08           target_nll     18     1806 0.717885 0.649479 0.333258 0.341419 0.416207 0.437632      NaN      NaN    0.465394           18        18          18             18             18             18            0          0                18
+stable_exact_08 target_token_entropy     18     1806 0.728376 0.663390 0.328333 0.342790 0.407174 0.434856      NaN      NaN    0.465394           18        18          18             18             18             18            0          0                18
+stable_exact_10       cross_disagree     18     1570 0.765219 0.655956 0.290714 0.278943 0.349193 0.385967      NaN      NaN    0.419882           18        18          18             18             18             18            0          0                18
+stable_exact_10     discrete_entropy     18     1570 0.500000 0.419882 0.419882 0.419882 0.419882 0.419882      NaN      NaN    0.419882           18        18          18             18             18             18            0          0                18
+stable_exact_10       exact_disagree     18     1570 0.500000 0.419882 0.419882 0.419882 0.419882 0.419882      NaN      NaN    0.419882           18        18          18             18             18             18            0          0                18
+stable_exact_10          fusion_full     18     1570 0.793854 0.745887 0.270188 0.268359 0.340542 0.377045 0.158050 0.110511    0.419882           18        18          18             18             18             18           18         18                18
+stable_exact_10          fusion_lite     18     1570 0.791746 0.748842 0.272460 0.272815 0.340572 0.376748 0.158149 0.114003    0.419882           18        18          18             18             18             18           18         18                18
+stable_exact_10           target_nll     18     1570 0.698315 0.604182 0.302636 0.327073 0.375054 0.391924      NaN      NaN    0.419882           18        18          18             18             18             18            0          0                18
+stable_exact_10 target_token_entropy     18     1570 0.708890 0.619915 0.297416 0.323959 0.367296 0.388645      NaN      NaN    0.419882           18        18          18             18             18             18            0          0                18
+
+====================================================================================================
+confirm_bootstrap_macro.csv
+====================================================================================================
+         subset      method      reference  reps_requested metric  cells    n     delta  bootstrap_n        lo        hi  ci_excludes_zero
+      all_valid fusion_lite cross_disagree            1000  auroc     18 2381  0.031044         1000  0.012728  0.048215              True
+      all_valid fusion_lite cross_disagree            1000     ap     18 2381  0.059984         1000  0.046717  0.080347              True
+      all_valid fusion_lite cross_disagree            1000   aurc     18 2381 -0.017364         1000 -0.026692 -0.005595              True
+      all_valid fusion_lite    fusion_full            1000  auroc     18 2381 -0.004379         1000 -0.014835  0.007192             False
+      all_valid fusion_lite    fusion_full            1000     ap     18 2381 -0.013312         1000 -0.023642  0.000102             False
+      all_valid fusion_lite    fusion_full            1000   aurc     18 2381 -0.001559         1000 -0.008238  0.005116             False
+      all_valid fusion_lite     target_nll            1000  auroc     18 2381  0.082444         1000  0.055703  0.112443              True
+      all_valid fusion_lite     target_nll            1000     ap     18 2381  0.090127         1000  0.057437  0.115459              True
+      all_valid fusion_lite     target_nll            1000   aurc     18 2381 -0.034615         1000 -0.051867 -0.017305              True
+      all_valid fusion_lite exact_disagree            1000  auroc     18 2381  0.148336         1000  0.121150  0.173773              True
+      all_valid fusion_lite exact_disagree            1000     ap     18 2381  0.140103         1000  0.111924  0.170923              True
+      all_valid fusion_lite exact_disagree            1000   aurc     18 2381 -0.103420         1000 -0.119452 -0.083914              True
+stable_exact_08 fusion_lite cross_disagree            1000  auroc     18 1806  0.033158         1000  0.018827  0.048271              True
+stable_exact_08 fusion_lite cross_disagree            1000     ap     18 1806  0.084530         1000  0.069391  0.109024              True
+stable_exact_08 fusion_lite cross_disagree            1000   aurc     18 1806 -0.021142         1000 -0.032227 -0.007191              True
+stable_exact_08 fusion_lite    fusion_full            1000  auroc     18 1806 -0.006358          999 -0.015506  0.002759             False
+stable_exact_08 fusion_lite    fusion_full            1000     ap     18 1806 -0.010141          999 -0.021878  0.003993             False
+stable_exact_08 fusion_lite    fusion_full            1000   aurc     18 1806  0.002154         1000 -0.004075  0.009334             False
+stable_exact_08 fusion_lite     target_nll            1000  auroc     18 1806  0.094169          999  0.063591  0.124780              True
+stable_exact_08 fusion_lite     target_nll            1000     ap     18 1806  0.137347          999  0.095547  0.165156              True
+stable_exact_08 fusion_lite     target_nll            1000   aurc     18 1806 -0.036660         1000 -0.058192 -0.015385              True
+stable_exact_08 fusion_lite exact_disagree            1000  auroc     18 1806  0.220959         1000  0.185926  0.255871              True
+stable_exact_08 fusion_lite exact_disagree            1000     ap     18 1806  0.249632         1000  0.214063  0.290635              True
+stable_exact_08 fusion_lite exact_disagree            1000   aurc     18 1806 -0.129996         1000 -0.150953 -0.101993              True
+stable_exact_10 fusion_lite cross_disagree            1000  auroc     18 1570  0.026527          996  0.008851  0.043916              True
+stable_exact_10 fusion_lite cross_disagree            1000     ap     18 1570  0.092886          996  0.076554  0.118954              True
+stable_exact_10 fusion_lite cross_disagree            1000   aurc     18 1570 -0.018255         1000 -0.031588  0.001032             False
+stable_exact_10 fusion_lite    fusion_full            1000  auroc     18 1570 -0.002108          997 -0.008315  0.004596             False
+stable_exact_10 fusion_lite    fusion_full            1000     ap     18 1570  0.002955          997 -0.006084  0.011710             False
+stable_exact_10 fusion_lite    fusion_full            1000   aurc     18 1570  0.002271         1000 -0.002916  0.007245             False
+stable_exact_10 fusion_lite     target_nll            1000  auroc     18 1570  0.093431          996  0.053556  0.132213              True
+stable_exact_10 fusion_lite     target_nll            1000     ap     18 1570  0.144660          996  0.096156  0.177639              True
+stable_exact_10 fusion_lite     target_nll            1000   aurc     18 1570 -0.030177         1000 -0.056270 -0.003253              True
+stable_exact_10 fusion_lite exact_disagree            1000  auroc     18 1570  0.291746          997  0.247232  0.327570              True
+stable_exact_10 fusion_lite exact_disagree            1000     ap     18 1570  0.328960          997  0.292175  0.376670              True
+stable_exact_10 fusion_lite exact_disagree            1000   aurc     18 1570 -0.147422         1000 -0.172135 -0.105340              True
+
+====================================================================================================
+confirm_cost_macro.csv
+====================================================================================================
+         subset         method  cells  n_total  mean_tokens  mean_calls  mean_tokens_cells  mean_calls_cells
+      all_valid cross_disagree     18     2381  1064.775751         3.0                 18                18
+      all_valid exact_disagree     18     2381  2132.051251         6.0                 18                18
+      all_valid    fusion_full     18     2381  2841.679016         8.0                 18                18
+      all_valid    fusion_lite     18     2381  1064.775751         3.0                 18                18
+      all_valid     target_nll     18     2381   355.147987         1.0                 18                18
+stable_exact_08 cross_disagree     18     1806  1061.666725         3.0                 18                18
+stable_exact_08 exact_disagree     18     1806  2121.425740         6.0                 18                18
+stable_exact_08    fusion_full     18     1806  2829.631763         8.0                 18                18
+stable_exact_08    fusion_lite     18     1806  1061.666725         3.0                 18                18
+stable_exact_08     target_nll     18     1806   353.460701         1.0                 18                18
+stable_exact_10 cross_disagree     18     1570  1061.222783         3.0                 18                18
+stable_exact_10 exact_disagree     18     1570  2120.256577         6.0                 18                18
+stable_exact_10    fusion_full     18     1570  2828.132565         8.0                 18                18
+stable_exact_10    fusion_lite     18     1570  1061.222783         3.0                 18                18
+stable_exact_10     target_nll     18     1570   353.346795         1.0                 18                18
+
+====================================================================================================
+FIGURES INVENTORY
+====================================================================================================
+FIGURES/V3/audit_04_bounds.pdf                                                         11.8 KB
+FIGURES/V3/audit_04_bounds.png                                                         65.8 KB
+FIGURES/V3/confirm_01_detection.pdf                                                    13.4 KB
+FIGURES/V3/confirm_01_detection.png                                                    92.4 KB
+FIGURES/V3/confirm_02_paired_ci.pdf                                                    12.7 KB
+FIGURES/V3/confirm_02_paired_ci.png                                                    52.6 KB
+FIGURES/V3/confirm_03_cost.pdf                                                         13.5 KB
+FIGURES/V3/confirm_03_cost.png                                                         74.3 KB
+FIGURES/V3/original_01_detection.pdf                                                   13.3 KB
+FIGURES/V3/original_01_detection.png                                                   91.1 KB
+FIGURES/V3/original_02_paired_ci.pdf                                                   12.7 KB
+FIGURES/V3/original_02_paired_ci.png                                                   52.5 KB
+FIGURES/V3/original_03_cost.pdf                                                        13.4 KB
+FIGURES/V3/original_03_cost.png                                                        78.8 KB
+TOTAL FIGURE FILES: 14
+
+====================================================================================================
+FINAL COMPLETION MARKERS
+====================================================================================================
+STATS/V3/AUDIT_READY.json
+{
+  "mock": false,
+  "judge_families": [
+    "phi4",
+    "olmo"
+  ],
+  "labels": 1528,
+  "interpretation": "Automatic reference-based adjudication only; not human validation; bounds reflect unresolved judgments, not statistical CI."
+}
+
+STATS/V3/CONFIRM_READY.json
+{
+  "mock": false,
+  "generations": 16200,
+  "targets": 2700,
+  "valid_primary_targets": 2381,
+  "common_scored_targets": 2381,
+  "policy_sha256": "1018fc84e818e459d60bb1bdadecf062353c06992b6af06ae437b30807fa649b"
+}
+
+STATS/V3/CPU_READY.json
+{
+  "mock": false,
+  "source_generations": 223200,
+  "confirm_generations": 16200,
+  "frozen_policy_sha256": "1018fc84e818e459d60bb1bdadecf062353c06992b6af06ae437b30807fa649b"
+}
+
+========== FINAL STATUS ==========
+runs/full: 223,200/223,200 (100.00%)
+  gemma3_12b      sample    72,000/  72,000
+  gemma3_12b      target     2,400/   2,400
+  mistral_7b      sample    72,000/  72,000
+  mistral_7b      target     2,400/   2,400
+  qwen3_8b        sample    72,000/  72,000
+  qwen3_8b        target     2,400/   2,400
+runs/confirmatory_v3: 16,200/16,200 (100.00%)
+  gemma3_12b      sample     4,500/   4,500
+  gemma3_12b      target       900/     900
+  mistral_7b      sample     4,500/   4,500
+  mistral_7b      target       900/     900
+  qwen3_8b        sample     4,500/   4,500
+  qwen3_8b        target       900/     900
+CPU_READY.json: READY
+CONFIRM_READY.json: READY
+AUDIT_READY.json: READY
+  audit olmo confirm: 253
+  audit olmo original: 511
+  audit phi4 confirm: 253
+  audit phi4 original: 511
+71_38000_SWV3_Confirm_Mistral              done
+72_38000_SWV3_Confirm_Qwen                 done
+73_38000_SWV3_Confirm_Gemma                done
+75_0_SWV3_Confirm_CPU                      done
+76_38000_SWV3_Audit_phi4                   done
+77_38000_SWV3_Audit_olmo                   done
+93_0_SWV3_Final_Audit_CPU                  done
+========== ALL CPU TASKS FINISHED ==========
